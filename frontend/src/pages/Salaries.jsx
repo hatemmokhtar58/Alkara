@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import api from '../api';
 import { useToast } from '../context/ToastContext';
 import Sar from '../components/Sar';
+import PageTabs from '../components/PageTabs';
+import { SALARY_TABS } from '../components/salaryTabs';
 import { SOURCE_LABELS } from '../components/paymentSources';
 
 
@@ -138,6 +140,7 @@ export default function Salaries() {
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem' }}>
+      <PageTabs tabs={SALARY_TABS} />
       <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
         <h2 style={{ marginBottom: '0.5rem' }}>تقرير الرواتب</h2>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>

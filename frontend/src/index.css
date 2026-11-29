@@ -1880,3 +1880,29 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
 /* Amounts: the riyal symbol after the number (to its left in Arabic) */
 .sar { white-space: nowrap; }
 .sar::after { content: '\00a0\20C1'; font-size: 0.85em; font-weight: 600; }
+
+/* ============================================================
+   Printing: the report only, on white paper, without the menu, buttons or tabs
+   ============================================================ */
+.print-header { align-items: center; justify-content: space-between; border-bottom: 1px solid #999; padding-bottom: 8px; margin-bottom: 12px; font-size: 0.85rem; }
+.print-header img { height: 40px; }
+
+@page { margin: 12mm; }
+@page landscape { size: A4 landscape; margin: 10mm; }
+
+@media print {
+  html { font-size: 12px; }
+  .app-layout { background: #fff; min-height: 0; }
+  .top-navbar, .mobile-nav-overlay, .mobile-nav-dropdown, .dashboard-actions, .toast-container, .btn { display: none !important; }
+  .navbar-main { padding: 0 !important; }
+  .main-content, .main-content > div { animation: none !important; max-width: none !important; }
+  .print-header.print-only { display: flex !important; }
+  .print-landscape { page: landscape; }
+  /* Keep header and total rows shaded, and rows whole across pages */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  /* Period and salary inputs print as plain values */
+  input, select { border: none !important; background: none !important; box-shadow: none !important; color: #000 !important; }
+  input::placeholder { color: transparent !important; }
+}

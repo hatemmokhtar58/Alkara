@@ -14,6 +14,7 @@ import Wallet from './pages/Wallet';
 import AccountStatement from './pages/AccountStatement';
 import Statements from './pages/Statements';
 import Salaries from './pages/Salaries';
+import SalariesYearly from './pages/SalariesYearly';
 import DriverEarnings from './pages/DriverEarnings';
 import DailyReport from './pages/DailyReport';
 import Profit from './pages/Profit';
@@ -55,7 +56,8 @@ const PAGES = [
   { path: '/profit-yearly', perm: 'reports', element: () => <Profit period="yearly" /> },
   { path: '/account-statement', perm: 'wallet', label: 'Sidebar.AccountStatement', menu: 'reports', group: 'المالية', element: () => <AccountStatement /> },
   { path: '/driver-earnings', perm: 'reports', text: 'إيراد السائقين', menu: 'reports', group: 'السائقين', element: () => <DriverEarnings /> },
-  { path: '/salaries', perm: 'reports', label: 'Sidebar.Salaries', menu: 'reports', group: 'السائقين', element: () => <Salaries /> },
+  { path: '/salaries', perm: 'reports', label: 'Sidebar.Salaries', menu: 'reports', group: 'السائقين', also: ['/salaries-yearly'], element: () => <Salaries /> },
+  { path: '/salaries-yearly', perm: 'reports', element: () => <SalariesYearly /> },
   { path: '/sms-log', perm: ADMIN, text: 'سجل الرسائل', menu: 'reports', group: 'السجلات', element: () => <SmsLog /> },
   { path: '/audit-log', perm: ADMIN, text: 'سجل التعديلات', menu: 'reports', group: 'السجلات', element: () => <AuditLog /> },
 ];
@@ -262,6 +264,11 @@ function AppShell({ user, onLogout, onPasswordChanged }) {
 
       {/* Main Content */}
       <main className="main-content navbar-main">
+        {/* Heading of every printed page */}
+        <div className="print-only print-header">
+          <img src={logo} alt="" />
+          <span>تاريخ الطباعة: {new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </div>
         {homePath ? (
           <Routes>
             {pages.map(p => (
