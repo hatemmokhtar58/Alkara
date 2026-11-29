@@ -168,7 +168,7 @@ const CreateTrip = ({ userRole }) => {
                     </div>
 
                     {/* SMS Toggle */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '1rem 0 0.5rem', padding: '0.8rem 1rem', background: sendSms ? 'rgba(79, 70, 229, 0.05)' : 'var(--gray-50)', borderRadius: '10px', border: `1px solid ${sendSms ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', transition: 'all 0.3s ease', userSelect: 'none' }} onClick={toggleSms}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '1rem 0 0.5rem', padding: '0.8rem 1rem', background: sendSms ? 'var(--primary-shadow)' : 'var(--gray-50)', borderRadius: '10px', border: `1px solid ${sendSms ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', transition: 'all 0.3s ease', userSelect: 'none' }} onClick={toggleSms}>
                         <div style={{
                             width: '22px', height: '22px', borderRadius: '6px',
                             border: `2px solid ${sendSms ? 'var(--primary-color)' : 'var(--gray-300)'}`,
@@ -176,7 +176,7 @@ const CreateTrip = ({ userRole }) => {
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             transition: 'all 0.3s ease', flexShrink: 0
                         }}>
-                            {sendSms && <span style={{ color: 'white', fontSize: '14px', fontWeight: '700' }}>✓</span>}
+                            {sendSms && <span style={{ color: 'white', fontSize: '0.875rem', fontWeight: '700' }}>✓</span>}
                         </div>
                         <span style={{ fontSize: '0.95rem', fontWeight: '600', color: sendSms ? 'var(--primary-color)' : 'var(--gray-500)' }}>
                             {sendSms ? '📩' : '🔕'} {t('Dashboard.SmsToggle')}

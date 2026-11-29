@@ -13,7 +13,7 @@ const PremiumSelect = ({ options, value, onChange, placeholder, required, creata
             minHeight: '45px',
             borderRadius: '10px',
             borderColor: state.isFocused ? 'var(--primary-color)' : 'var(--border-medium)',
-            boxShadow: state.isFocused ? '0 0 0 4px rgba(79, 70, 229, 0.15)' : 'none',
+            boxShadow: state.isFocused ? '0 0 0 4px var(--primary-shadow)' : 'none',
             backgroundColor: state.isFocused ? '#ffffff' : 'var(--gray-50)',
             transition: 'all 0.3s ease',
             fontFamily: 'inherit',
@@ -24,7 +24,7 @@ const PremiumSelect = ({ options, value, onChange, placeholder, required, creata
             '&:hover': {
                 borderColor: 'var(--primary-hover)',
                 backgroundColor: '#ffffff',
-                boxShadow: '0 4px 10px rgba(79, 70, 229, 0.08)'
+                boxShadow: '0 4px 10px var(--primary-shadow)'
             }
         }),
         valueContainer: (provided) => ({
@@ -45,7 +45,7 @@ const PremiumSelect = ({ options, value, onChange, placeholder, required, creata
             backgroundColor: state.isSelected 
                 ? 'var(--primary-color)' 
                 : state.isFocused 
-                    ? 'rgba(79, 70, 229, 0.05)' 
+                    ? 'var(--primary-shadow)' 
                     : 'white',
             color: state.isSelected ? 'white' : 'var(--text-main)',
             cursor: 'pointer',
@@ -55,7 +55,7 @@ const PremiumSelect = ({ options, value, onChange, placeholder, required, creata
             borderRadius: '8px',
             marginBottom: '2px', // replaces gap
             '&:active': {
-                backgroundColor: 'rgba(79, 70, 229, 0.1)'
+                backgroundColor: 'var(--primary-shadow)'
             }
         }),
         menu: (provided) => ({

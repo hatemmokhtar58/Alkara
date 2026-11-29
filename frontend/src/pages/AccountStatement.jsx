@@ -151,13 +151,13 @@ const AccountStatement = () => {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '20px' }}>
                         <div className="card" style={{ background: 'var(--gray-50)', padding: '15px', borderRadius: '10px', textAlign: 'center', border: '1px solid var(--gray-200)' }}>
                             <h4 style={{ marginBottom: '8px', color: 'var(--gray-500)' }}>{t('Statements.Customer.OpeningBalance')}</h4>
-                            <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: openingBalance > 0 ? '#ef4444' : openingBalance < 0 ? '#10b981' : '#718096' }}>
+                            <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: openingBalance > 0 ? 'var(--danger-light)' : openingBalance < 0 ? 'var(--success-light)' : 'var(--text-muted)' }}>
                                 <span dir="ltr">{Math.abs(openingBalance)} {t('Dashboard.Currency')}</span> <small style={{ fontSize: '0.85rem' }}>{getBalanceLabel(openingBalance)}</small>
                             </div>
                         </div>
                         <div className="card" style={{ background: 'var(--gray-50)', padding: '15px', borderRadius: '10px', textAlign: 'center', border: '1px solid var(--gray-200)' }}>
                             <h4 style={{ marginBottom: '8px', color: 'var(--gray-800)' }}>{t('Statements.Customer.EndingBalance')}</h4>
-                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: runningBalance > 0 ? '#ef4444' : runningBalance < 0 ? '#10b981' : '#718096' }}>
+                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: runningBalance > 0 ? 'var(--danger-light)' : runningBalance < 0 ? 'var(--success-light)' : 'var(--text-muted)' }}>
                                 <span dir="ltr">{Math.abs(runningBalance)} {t('Dashboard.Currency')}</span> <small style={{ fontSize: '0.9rem' }}>{getBalanceLabel(runningBalance)}</small>
                             </div>
                         </div>
@@ -180,10 +180,10 @@ const AccountStatement = () => {
                                     <tr key={tr.id}>
                                         <td>{formatDate(tr.transactionDate)}</td>
                                         <td>{tr.description}</td>
-                                        <td style={{ textAlign: 'center', color: tr.amount > 0 ? '#ef4444' : 'inherit', fontWeight: 'bold' }}>{tr.amount > 0 ? tr.amount : '-'}</td>
-                                        <td style={{ textAlign: 'center', color: tr.amount < 0 ? '#10b981' : 'inherit', fontWeight: 'bold' }}>{tr.amount < 0 ? Math.abs(tr.amount) : '-'}</td>
+                                        <td style={{ textAlign: 'center', color: tr.amount > 0 ? 'var(--danger-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount > 0 ? tr.amount : '-'}</td>
+                                        <td style={{ textAlign: 'center', color: tr.amount < 0 ? 'var(--success-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount < 0 ? Math.abs(tr.amount) : '-'}</td>
                                         <td style={{ textAlign: 'center', fontWeight: 'bold' }} dir="ltr">
-                                            <span style={{ color: tr.currentBalance > 0 ? '#ef4444' : tr.currentBalance < 0 ? '#10b981' : 'inherit' }}>{Math.abs(tr.currentBalance)}</span>
+                                            <span style={{ color: tr.currentBalance > 0 ? 'var(--danger-light)' : tr.currentBalance < 0 ? 'var(--success-light)' : 'inherit' }}>{Math.abs(tr.currentBalance)}</span>
                                             <span style={{ fontSize: '0.8rem', marginLeft: '6px', color: 'var(--gray-500)' }}>{getBalanceLabel(tr.currentBalance)}</span>
                                         </td>
                                     </tr>
@@ -194,8 +194,8 @@ const AccountStatement = () => {
                                 {periodTransactions.length > 0 && (
                                     <tr style={{ background: 'var(--gray-100)', fontWeight: 'bold' }}>
                                         <td colSpan="2">{t('Statements.Customer.Totals')}</td>
-                                        <td style={{ textAlign: 'center', color: '#ef4444' }}>{totalDebit}</td>
-                                        <td style={{ textAlign: 'center', color: '#10b981' }}>{totalCredit}</td>
+                                        <td style={{ textAlign: 'center', color: 'var(--danger-light)' }}>{totalDebit}</td>
+                                        <td style={{ textAlign: 'center', color: 'var(--success-light)' }}>{totalCredit}</td>
                                         <td></td>
                                     </tr>
                                 )}

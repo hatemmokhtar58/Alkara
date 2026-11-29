@@ -164,7 +164,7 @@ const Cars = () => {
                         <label className="form-label">{t('Cars.Plate')}</label>
                         <input className="form-control" value={plateNumber} onChange={e => setPlateNumber(e.target.value)} required />
                     </div>
-                    <button type="submit" className="btn btn-primary" style={{backgroundColor: '#E53E3E'}}>{t('Cars.AddBtn')}</button>
+                    <button type="submit" className="btn btn-primary">{t('Cars.AddBtn')}</button>
                 </form>
             </div>
 
@@ -178,7 +178,7 @@ const Cars = () => {
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
                 display: 'flex',
                 alignItems: 'center',
-                border: '1px solid #edf2f7',
+                border: '1px solid var(--border-color)',
                 transition: 'all 0.2s ease'
             }}
             onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)'}
@@ -260,7 +260,7 @@ const Cars = () => {
                                     </button>
                                 </td>
                                 <td>
-                                    <button className="btn btn-secondary" style={{padding: '4px 10px', fontSize: '13px', background: 'var(--primary-color)', color: 'white'}} onClick={() => handleViewStats(c)}>
+                                    <button className="btn btn-secondary" style={{padding: '4px 10px', fontSize: '0.812rem', background: 'var(--primary-color)', color: 'white'}} onClick={() => handleViewStats(c)}>
                                         {t('Cars.StatsBtn')}
                                     </button>
                                 </td>
@@ -268,14 +268,14 @@ const Cars = () => {
                                     <div style={{display: 'flex', gap: '5px'}}>
                                         <button 
                                             className="btn btn-secondary" 
-                                            style={{padding: '5px 8px', fontSize: '11px', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
                                             onClick={() => handleEditClick(c)}
                                         >
                                             {t('Common.Edit')}
                                         </button>
                                         <button 
                                             className="btn btn-danger" 
-                                            style={{padding: '5px 8px', fontSize: '11px'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem'}}
                                             onClick={() => handleDelete(c)}
                                         >
                                             {t('Common.Delete')}
@@ -344,37 +344,37 @@ const Cars = () => {
 
                             {/* Expenses Area */}
                             {hasFinancePerm && (
-                                <div style={{flex: 1, backgroundColor: '#fef2f2', padding: '25px', borderRadius: '16px', border: '1px solid #fecaca'}}>
+                                <div style={{flex: 1, backgroundColor: 'var(--danger-bg)', padding: '25px', borderRadius: '16px', border: '1px solid var(--danger-bg-dark)'}}>
                                     <div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '30px'}}>
-                                        <div style={{width: '45px', height: '45px', borderRadius: '12px', backgroundColor: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem'}}>
+                                        <div style={{width: '45px', height: '45px', borderRadius: '12px', backgroundColor: 'var(--danger-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem'}}>
                                             💸
                                         </div>
-                                        <h3 style={{margin: 0, fontSize: '1.25rem', color: '#991b1b'}}>{t('Statements.Tabs.Expenses')}</h3>
+                                        <h3 style={{margin: 0, fontSize: '1.25rem', color: 'var(--danger-darker)'}}>{t('Statements.Tabs.Expenses')}</h3>
                                     </div>
                                     
                                     <div style={{textAlign: 'center', marginBottom: '30px'}}>
-                                        <p style={{color: '#991b1b', fontSize: '0.95rem', marginBottom: '8px'}}>{t('Statements.Tabs.Expenses')}</p>
-                                        <p style={{fontSize: '3rem', fontWeight: 'bold', color: '#7f1d1d', margin: 0, lineHeight: 1}}>
-                                            {carStatsData?.expenses?.total} <span style={{fontSize: '1.2rem', color: '#991b1b'}}>{t('Dashboard.Currency')}</span>
+                                        <p style={{color: 'var(--danger-darker)', fontSize: '0.95rem', marginBottom: '8px'}}>{t('Statements.Tabs.Expenses')}</p>
+                                        <p style={{fontSize: '3rem', fontWeight: 'bold', color: 'var(--danger-darkest)', margin: 0, lineHeight: 1}}>
+                                            {carStatsData?.expenses?.total} <span style={{fontSize: '1.2rem', color: 'var(--danger-darker)'}}>{t('Dashboard.Currency')}</span>
                                         </p>
                                     </div>
 
                                     <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px'}}>
-                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #fecaca', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
-                                            <span style={{color: '#991b1b', fontSize: '0.9rem'}}>{t('Statements.Ranges.Today')}</span>
-                                            <span style={{fontWeight: 'bold', color: '#dc2626', fontSize: '1.1rem'}}>{carStatsData?.expenses?.today}</span>
+                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
+                                            <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.Today')}</span>
+                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.today}</span>
                                         </div>
-                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #fecaca', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
-                                            <span style={{color: '#991b1b', fontSize: '0.9rem'}}>{t('Drivers.WeekIncome')}</span>
-                                            <span style={{fontWeight: 'bold', color: '#dc2626', fontSize: '1.1rem'}}>{carStatsData?.expenses?.week}</span>
+                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
+                                            <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Drivers.WeekIncome')}</span>
+                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.week}</span>
                                         </div>
-                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #fecaca', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
-                                            <span style={{color: '#991b1b', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisMonth')}</span>
-                                            <span style={{fontWeight: 'bold', color: '#dc2626', fontSize: '1.1rem'}}>{carStatsData?.expenses?.month}</span>
+                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
+                                            <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisMonth')}</span>
+                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.month}</span>
                                         </div>
-                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #fecaca', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
-                                            <span style={{color: '#991b1b', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisYear')}</span>
-                                            <span style={{fontWeight: 'bold', color: '#dc2626', fontSize: '1.1rem'}}>{carStatsData?.expenses?.year}</span>
+                                        <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
+                                            <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisYear')}</span>
+                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.year}</span>
                                         </div>
                                     </div>
                                 </div>

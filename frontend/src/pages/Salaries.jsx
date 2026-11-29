@@ -219,11 +219,11 @@ export default function Salaries() {
                         onBlur={() => saveDriver(d.driverId)}
                         style={inputStyle} />
                     )}
-                    {d.workDays < 30 && <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>المستحق {fmt(d.basePay)}</div>}
+                    {d.workDays < 30 && <div style={{ fontSize: '0.688rem', color: 'var(--text-muted)' }}>المستحق {fmt(d.basePay)}</div>}
                   </td>
                   <td style={c}>
                     {fmt(d.totalIncome)}
-                    {d.carriedIncome > 0 && <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>منها {fmt(d.carriedIncome)} مرحّلة من الشهر السابق</div>}
+                    {d.carriedIncome > 0 && <div style={{ fontSize: '0.688rem', color: 'var(--text-muted)' }}>منها {fmt(d.carriedIncome)} مرحّلة من الشهر السابق</div>}
                   </td>
                   <td style={{ ...c, color: 'var(--danger-color)' }}>{fmt(d.totalExpenses)}</td>
                   <td style={c}>{fmt(d.netIncome)}</td>
@@ -236,12 +236,12 @@ export default function Salaries() {
                     {d.isPaid ? (
                       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', alignItems: 'center' }}>
                         <span className="badge badge-success">صُرف في {fmtDate(d.paidAt)}</span>
-                        {isAdmin && <button className="btn" style={{ padding: '2px 6px', fontSize: '11px' }} onClick={() => unpay(d.driverId)}>فتح</button>}
+                        {isAdmin && <button className="btn" style={{ padding: '2px 6px', fontSize: '0.688rem' }} onClick={() => unpay(d.driverId)}>فتح</button>}
                       </div>
                     ) : canPay ? (
-                      <button className="btn btn-success" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => pay([d.driverId])}>صرف</button>
+                      <button className="btn btn-success" style={{ padding: '3px 8px', fontSize: '0.75rem' }} onClick={() => pay([d.driverId])}>صرف</button>
                     ) : (
-                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>الشهر لم يبدأ بعد</span>
+                      <span style={{ fontSize: '0.688rem', color: 'var(--text-muted)' }}>الشهر لم يبدأ بعد</span>
                     )}
                   </td>
                 </tr>
@@ -292,7 +292,7 @@ export default function Salaries() {
                   <td style={{ ...c, border: 'none' }}>{fmt(totals.totalBaseSalary)}</td>
                   <td style={{ ...c, border: 'none' }}></td>
                   <td style={{ ...c, border: 'none' }}>{fmt(totals.totalIncome)}</td>
-                  <td style={{ ...c, border: 'none', color: '#f87171' }}>{fmt(totals.totalExpenses)}</td>
+                  <td style={{ ...c, border: 'none', color: 'var(--danger-light)' }}>{fmt(totals.totalExpenses)}</td>
                   <td style={{ ...c, border: 'none' }}>{fmt(totals.totalNetIncome)}</td>
                   <td style={{ ...c, border: 'none' }}></td>
                   <td style={{ ...c, border: 'none' }}>{fmt(totals.totalCommission)}</td>

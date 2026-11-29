@@ -126,7 +126,7 @@ const Statements = ({ period = 'daily' }) => {
                             <tr style={grd}>
                                 <td style={{ ...c, border: 'none' }} colSpan="2">الإجمالي</td>
                                 {COLUMNS.map(key => (
-                                    <td key={key} style={{ ...c, border: 'none', ...(key === 'fuel' ? { color: '#f87171' } : {}) }}>{n(totals[key])}</td>
+                                    <td key={key} style={{ ...c, border: 'none', ...(key === 'fuel' ? { color: 'var(--danger-light)' } : {}) }}>{n(totals[key])}</td>
                                 ))}
                                 <td style={{ ...c, border: 'none' }}></td>
                                 <td style={{ ...c, border: 'none' }}></td>

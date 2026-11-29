@@ -70,7 +70,7 @@ const ExpensesLog = () => {
                                 <td><span className="badge badge-warning">{CATEGORY_LABELS[exp.category] || exp.category}</span></td>
                                 <td style={{fontWeight: 'bold', color: 'var(--danger-color)'}}>{exp.amount} {t('Dashboard.Currency')}</td>
                                 <td style={{ color: 'var(--gray-500)', fontSize: '0.85rem' }}>{exp.createdBy || '-'}</td>
-                                {allowDelete && <td><button type="button" className="btn btn-danger" style={{ padding: '3px 10px', fontSize: '12px' }} onClick={() => deleteExpense(exp)}>حذف</button></td>}
+                                {allowDelete && <td><button type="button" className="btn btn-danger" style={{ padding: '3px 10px', fontSize: '0.75rem' }} onClick={() => deleteExpense(exp)}>حذف</button></td>}
                             </tr>
                         ))}
                         {expenses.length === 0 && <tr><td colSpan={allowDelete ? 6 : 5} style={{textAlign:'center'}}>{t('ExpensesLog.Empty')}</td></tr>}

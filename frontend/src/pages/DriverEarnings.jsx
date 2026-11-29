@@ -106,7 +106,7 @@ const DriverEarnings = () => {
                                 <td style={{ ...c, border: 'none' }} colSpan="2">الإجمالي</td>
                                 <td style={{ ...c, border: 'none' }}>{n(totals.tripsValue)}</td>
                                 <td style={{ ...c, border: 'none' }}>{n(totals.collected)}</td>
-                                <td style={{ ...c, border: 'none', color: '#f87171' }}>{n(totals.fuel)}</td>
+                                <td style={{ ...c, border: 'none', color: 'var(--danger-light)' }}>{n(totals.fuel)}</td>
                                 <td style={{ ...c, border: 'none' }}></td>
                                 <td style={{ ...c, border: 'none' }}>{n(totals.commission)}</td>
                                 <td style={{ ...c, border: 'none' }}>{n(totals.outstanding)}</td>

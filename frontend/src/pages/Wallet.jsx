@@ -120,7 +120,7 @@ const Wallet = () => {
                                         <td style={{ fontWeight: 700, color: c.walletBalance > 0 ? 'var(--danger-color)' : 'var(--success-color)' }}>
                                             {money(c.walletBalance)} {c.walletBalance > 0 ? 'مستحق عليه' : 'رصيد له'}
                                         </td>
-                                        <td><button type="button" className="btn btn-primary" style={{ padding: '3px 12px', fontSize: '12px' }}>فتح المحفظة</button></td>
+                                        <td><button type="button" className="btn btn-primary" style={{ padding: '3px 12px', fontSize: '0.75rem' }}>فتح المحفظة</button></td>
                                     </tr>
                                 ))}
                                 {open.length === 0 && <tr><td colSpan="4" style={{ textAlign: 'center', color: 'var(--gray-400)' }}>لا توجد مديونيات أو أرصدة مفتوحة لأي عميل</td></tr>}
@@ -211,7 +211,7 @@ const Wallet = () => {
                                         <td>{tData.description}</td>
                                         <td>{tData.tripId ? `#${tData.tripId}` : '-'}</td>
                                         <td style={{ color: 'var(--gray-500)', fontSize: '0.85rem' }}>{tData.createdBy || '-'}</td>
-                                        {allowDelete && <td>{DEPOSIT_TYPES.includes(tData.type) && <button type="button" className="btn btn-danger" style={{ padding: '3px 10px', fontSize: '12px' }} onClick={() => deleteDeposit(tData)}>حذف</button>}</td>}
+                                        {allowDelete && <td>{DEPOSIT_TYPES.includes(tData.type) && <button type="button" className="btn btn-danger" style={{ padding: '3px 10px', fontSize: '0.75rem' }} onClick={() => deleteDeposit(tData)}>حذف</button>}</td>}
                                     </tr>
                                 );
                             })}

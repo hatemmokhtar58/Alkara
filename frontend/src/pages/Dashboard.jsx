@@ -371,24 +371,24 @@ const Dashboard = () => {
                 </div>
                 <div className="summary-card">
                         <div className="summary-label">إيراد اليوم</div>
-                        <div className="summary-value">{money(today.revenue)}</div>
+                        <div className="summary-value">{money(today.revenue)} <small className="riyal">{t('Dashboard.Currency')}</small></div>
                         <div className="summary-note">المشاوير المكتملة: {today.tripsCount}</div>
                     </div>
                     <Link to="/daily-report" className="summary-card">
                         <div className="summary-label">صافي الصندوق اليوم</div>
-                        <div className="summary-value" style={{ color: 'var(--success-color)' }}>{money(today.cashNet)}</div>
+                        <div className="summary-value" style={{ color: 'var(--success-color)' }}>{money(today.cashNet)} <small className="riyal">{t('Dashboard.Currency')}</small></div>
                         <div className="summary-note">النقد بعد خصم المصروفات</div>
                     </Link>
                     <Link to="/wallet" className="summary-card">
                         <div className="summary-label">مديونيات العملاء</div>
-                        <div className="summary-value" style={{ color: 'var(--danger-color)' }}>{money(today.debt)}</div>
+                        <div className="summary-value" style={{ color: 'var(--danger-color)' }}>{money(today.debt)} <small className="riyal">{t('Dashboard.Currency')}</small></div>
                         <div className="summary-note">عدد العملاء: {today.customersOwing}</div>
                     </Link>
             </div>}
 
             {/* Drivers Table */}
             <div className="table-responsive" style={{ marginTop: '1rem' }}>
-                <table className="data-table drivers-live-table" style={{ tableLayout: 'fixed', width: '100%' }}>
+                <table className="data-table drivers-live-table">
                     <colgroup>
                         <col style={{ width: '4%' }} />
                         <col style={{ width: '10%' }} />
@@ -403,40 +403,40 @@ const Dashboard = () => {
                     </colgroup>
                     <thead>
                         <tr>
-                            <th style={{ textAlign: 'center' }}>#</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Driver')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Status')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Customer')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Phone')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Rate')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Departure')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.EndTime')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Location')}</th>
-                            <th style={{ textAlign: 'center' }}>{t('Dashboard.Col.Car')}</th>
+                            <th>#</th>
+                            <th>{t('Dashboard.Col.Driver')}</th>
+                            <th>{t('Dashboard.Col.Status')}</th>
+                            <th>{t('Dashboard.Col.Customer')}</th>
+                            <th>{t('Dashboard.Col.Phone')}</th>
+                            <th>{t('Dashboard.Col.Rate')}</th>
+                            <th>{t('Dashboard.Col.Departure')}</th>
+                            <th>{t('Dashboard.Col.EndTime')}</th>
+                            <th>{t('Dashboard.Col.Location')}</th>
+                            <th>{t('Dashboard.Col.Car')}</th>
                         </tr>
                     </thead>
                     <tbody>
+                        {/* data-label and the cell-* classes turn each row into a card on phones (see index.css) */}
                         {driverRows.map((row, idx) => (
                             <tr key={row.driver.id}
-                                className={`${row.trip?.status === 'Ongoing' ? 'row-ongoing' : row.trip?.status === 'Scheduled' ? 'row-scheduled' : ''} ${selectedDriverId === row.driver.id ? 'row-selected' : ''}`}
+                                className={`${row.trip?.status === 'Ongoing' ? 'row-ongoing' : row.trip?.status === 'Scheduled' ? 'row-scheduled' : 'row-free'} ${selectedDriverId === row.driver.id ? 'row-selected' : ''}`}
                                 onClick={() => setSelectedDriverId(row.driver.id)}
                                 onDoubleClick={() => handleOpenCreateModal(row.driver.id)}
-                                style={{ cursor: 'pointer' }}
                             >
-                                <td style={{ fontWeight: 'bold', color: 'var(--gray-400)', textAlign: 'center' }}>{idx + 1}</td>
-                                <td style={{ fontWeight: '600', textAlign: 'center' }}>{row.driver.name}</td>
-                                <td style={{ textAlign: 'center' }}>{getStatusBadge(row.driver, row.trip)}</td>
-                                <td style={{ textAlign: 'center' }}>{row.customer?.name || '—'}</td>
-                                <td dir="ltr" style={{ fontFamily: 'monospace', fontSize: '0.85rem', textAlign: 'center' }}>
-                                    {row.customer?.phone || '—'}
+                                <td className="cell-index" style={{ fontWeight: 'bold', color: 'var(--gray-400)' }}>{idx + 1}</td>
+                                <td className="cell-driver" style={{ fontWeight: '600' }}>{row.driver.name}</td>
+                                <td className="cell-status">{getStatusBadge(row.driver, row.trip)}</td>
+                                <td className="cell-trip cell-wide" data-label={t('Dashboard.Col.Customer')}>{row.customer?.name || '—'}</td>
+                                <td className="cell-trip cell-wide cell-mono" data-label={t('Dashboard.Col.Phone')}>
+                                    <span dir="ltr">{row.customer?.phone || '—'}</span>
                                 </td>
-                                <td style={{ textAlign: 'center' }}>{getRate(row.trip)}</td>
-                                <td style={{ textAlign: 'center' }}>{row.trip?.departedAt ? formatTime(row.trip.departedAt) : '—'}</td>
-                                <td style={{ textAlign: 'center' }}>{row.trip ? formatTime(row.trip.endTime) : '—'}</td>
-                                <td style={{ textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <td className="cell-trip" data-label={t('Dashboard.Col.Rate')}>{getRate(row.trip)}</td>
+                                <td className="cell-trip" data-label={t('Dashboard.Col.Departure')}>{row.trip?.departedAt ? formatTime(row.trip.departedAt) : '—'}</td>
+                                <td className="cell-trip" data-label={t('Dashboard.Col.EndTime')}>{row.trip ? formatTime(row.trip.endTime) : '—'}</td>
+                                <td className="cell-trip cell-ellipsis" data-label={t('Dashboard.Col.Location')}>
                                     {row.trip?.dropoffLocation || row.trip?.pickupLocation || '—'}
                                 </td>
-                                <td style={{ fontFamily: 'monospace', fontWeight: '600', textAlign: 'center' }}>
+                                <td className="cell-wide cell-mono" data-label={t('Dashboard.Col.Car')}>
                                     {getPlateNumber(row.car)}
                                 </td>
                             </tr>
@@ -694,7 +694,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* SMS Toggle */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0.8rem 0 0', padding: '0.6rem 0.8rem', background: smsEnabled ? 'rgba(79, 70, 229, 0.05)' : 'var(--gray-50)', borderRadius: '8px', border: `1px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', userSelect: 'none' }} onClick={toggleSms}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0.8rem 0 0', padding: '0.6rem 0.8rem', background: smsEnabled ? 'var(--primary-shadow)' : 'var(--gray-50)', borderRadius: '8px', border: `1px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', userSelect: 'none' }} onClick={toggleSms}>
                             <div style={{
                                 width: '20px', height: '20px', borderRadius: '5px',
                                 border: `2px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-300)'}`,
@@ -702,7 +702,7 @@ const Dashboard = () => {
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 transition: 'all 0.2s ease', flexShrink: 0
                             }}>
-                                {smsEnabled && <span style={{ color: 'white', fontSize: '12px', fontWeight: '700' }}>✓</span>}
+                                {smsEnabled && <span style={{ color: 'white', fontSize: '0.75rem', fontWeight: '700' }}>✓</span>}
                             </div>
                             <span style={{ fontSize: '0.85rem', fontWeight: '600', color: smsEnabled ? 'var(--primary-color)' : 'var(--gray-500)' }}>
                                 {smsEnabled ? '📩' : '🔕'} {t('Dashboard.SmsToggle')}
@@ -859,7 +859,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* SMS Toggle */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0.8rem 0 0', padding: '0.6rem 0.8rem', background: smsEnabled ? 'rgba(79, 70, 229, 0.05)' : 'var(--gray-50)', borderRadius: '8px', border: `1px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', userSelect: 'none' }} onClick={toggleSms}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0.8rem 0 0', padding: '0.6rem 0.8rem', background: smsEnabled ? 'var(--primary-shadow)' : 'var(--gray-50)', borderRadius: '8px', border: `1px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', userSelect: 'none' }} onClick={toggleSms}>
                             <div style={{
                                 width: '20px', height: '20px', borderRadius: '5px',
                                 border: `2px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-300)'}`,
@@ -867,7 +867,7 @@ const Dashboard = () => {
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 transition: 'all 0.2s ease', flexShrink: 0
                             }}>
-                                {smsEnabled && <span style={{ color: 'white', fontSize: '12px', fontWeight: '700' }}>✓</span>}
+                                {smsEnabled && <span style={{ color: 'white', fontSize: '0.75rem', fontWeight: '700' }}>✓</span>}
                             </div>
                             <span style={{ fontSize: '0.85rem', fontWeight: '600', color: smsEnabled ? 'var(--primary-color)' : 'var(--gray-500)' }}>
                                 {smsEnabled ? '📩' : '🔕'} {t('Dashboard.SmsToggle')}

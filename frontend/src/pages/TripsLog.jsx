@@ -174,7 +174,7 @@ const TripsLog = ({ userRole }) => {
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
                 display: 'flex',
                 alignItems: 'center',
-                border: '1px solid #edf2f7',
+                border: '1px solid var(--border-color)',
                 transition: 'all 0.2s ease'
             }}
             onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)'}
@@ -285,15 +285,15 @@ const TripsLog = ({ userRole }) => {
                                 <td>
                                     {trip.status === 'Scheduled' && (
                                         <div style={{display:'flex', gap:'5px', flexWrap: 'wrap',  maxWidth: '180px'}}>
-                                            <button className="btn btn-primary" style={{padding: '5px 8px', fontSize: '11px'}} onClick={() => updateTripStatus(trip, 'Ongoing')}>{t('TripsLog.Start')}</button>
-                                            <button className="btn" style={{padding: '5px 8px', fontSize: '11px', backgroundColor: '#f3f4f6', color: '#374151'}} onClick={() => updateTripStatus(trip, 'Edit')}>{t('Common.Edit')}</button>
-                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '11px'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
+                                            <button className="btn btn-primary" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Ongoing')}>{t('TripsLog.Start')}</button>
+                                            <button className="btn" style={{padding: '5px 8px', fontSize: '0.688rem', backgroundColor: '#f3f4f6', color: '#374151'}} onClick={() => updateTripStatus(trip, 'Edit')}>{t('Common.Edit')}</button>
+                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
                                         </div>
                                     )}
                                     {trip.status === 'Ongoing' && (
                                         <div style={{display:'flex', gap:'5px'}}>
-                                            <button className="btn btn-success" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => updateTripStatus(trip, 'Completed')}>{t('TripsLog.Finish')}</button>
-                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '11px'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
+                                            <button className="btn btn-success" style={{padding: '5px 10px', fontSize: '0.75rem'}} onClick={() => updateTripStatus(trip, 'Completed')}>{t('TripsLog.Finish')}</button>
+                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
                                         </div>
                                     )}
                                     {trip.status === 'Completed' && (
@@ -302,7 +302,7 @@ const TripsLog = ({ userRole }) => {
                                                 {hasFinancePerm ? `${trip.finalTotal} ${t('Dashboard.Currency')}` : t('TripsLog.Calculated')}
                                             </span>
                                             {role === 'Admin' && (
-                                                <button className="btn btn-danger" style={{padding: '3px 6px', fontSize: '10px'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
+                                                <button className="btn btn-danger" style={{padding: '3px 6px', fontSize: '0.625rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
                                             )}
                                         </div>
                                     )}
@@ -321,7 +321,7 @@ const TripsLog = ({ userRole }) => {
             {editModalOpen && (
                 <div className="modal-overlay">
                     <div className="modal-content" style={{maxWidth: '450px', padding: '30px', borderRadius: '16px'}}>
-                        <div style={{display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', borderBottom: '1px solid #edf2f7', paddingBottom: '15px'}}>
+                        <div style={{display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', borderBottom: '1px solid var(--border-color)', paddingBottom: '15px'}}>
                             <span style={{fontSize: '1.5rem'}}>✍️</span>
                             <h2 style={{margin: 0, color: 'var(--primary-color)', fontSize: '1.4rem'}}>{t('TripsLog.PostponeTitle')}</h2>
                         </div>

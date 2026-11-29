@@ -54,7 +54,7 @@ const Login = ({ setAuth }) => {
 
                 <div className="login-card">
                     <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-                        <div style={{width: '60px', height: '60px', background: 'var(--primary-color)', borderRadius: '14px', margin: '0 auto 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 15px -3px rgba(79, 70, 229, 0.3)', transform: 'rotate(-5deg)'}}>
+                        <div style={{width: '60px', height: '60px', background: 'var(--primary-color)', borderRadius: '14px', margin: '0 auto 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 15px -3px var(--primary-shadow)', transform: 'rotate(-5deg)'}}>
                             <span style={{color: 'white', fontSize: '2rem', fontWeight: 'bold'}}>{t('Alkara').charAt(0)}</span>
                         </div>
                         <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--text-main)', letterSpacing: '-1px', marginBottom: '0.5rem' }}>

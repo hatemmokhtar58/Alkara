@@ -132,7 +132,7 @@ const Customers = () => {
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
                 display: 'flex',
                 alignItems: 'center',
-                border: '1px solid #edf2f7',
+                border: '1px solid var(--border-color)',
                 transition: 'all 0.2s ease'
             }}
             onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)'}
@@ -200,7 +200,7 @@ const Customers = () => {
                                 <td>{c.phone}</td>
                                 <td>{new Date(c.createdAt).toLocaleDateString(locale)}</td>
                                 <td>
-                                    <button className="btn btn-secondary" style={{padding: '4px 10px', fontSize: '13px', background: 'var(--primary-color)', color: 'white'}} onClick={() => handleViewStats(c)}>
+                                    <button className="btn btn-secondary" style={{padding: '4px 10px', fontSize: '0.812rem', background: 'var(--primary-color)', color: 'white'}} onClick={() => handleViewStats(c)}>
                                         {t('Customers.StatsBtn')}
                                     </button>
                                 </td>
@@ -208,14 +208,14 @@ const Customers = () => {
                                     <div style={{display: 'flex', gap: '5px'}}>
                                         <button 
                                             className="btn btn-secondary" 
-                                            style={{padding: '5px 8px', fontSize: '11px', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
                                             onClick={() => handleEditClick(c)}
                                         >
                                             {t('Common.Edit')}
                                         </button>
                                         <button 
                                             className="btn btn-danger" 
-                                            style={{padding: '5px 8px', fontSize: '11px'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem'}}
                                             onClick={() => handleDelete(c)}
                                         >
                                             {t('Common.Delete')}

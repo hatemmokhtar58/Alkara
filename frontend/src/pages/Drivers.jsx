@@ -159,7 +159,7 @@ const Drivers = ({ userRole }) => {
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
                 display: 'flex',
                 alignItems: 'center',
-                border: '1px solid #edf2f7',
+                border: '1px solid var(--border-color)',
                 transition: 'all 0.2s ease'
             }}
             onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)'}
@@ -240,7 +240,7 @@ const Drivers = ({ userRole }) => {
                                 </td>
                                 {hasReportsPerm && (
                                     <td>
-                                        <button className="btn" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => handleViewStats(d)}>{t('Drivers.StatsBtn')}</button>
+                                        <button className="btn" style={{padding: '5px 10px', fontSize: '0.75rem'}} onClick={() => handleViewStats(d)}>{t('Drivers.StatsBtn')}</button>
                                     </td>
                                 )}
 
@@ -248,14 +248,14 @@ const Drivers = ({ userRole }) => {
                                     <div style={{display: 'flex', gap: '5px'}}>
                                         <button 
                                             className="btn btn-secondary" 
-                                            style={{padding: '5px 8px', fontSize: '11px', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
                                             onClick={() => handleEditClick(d)}
                                         >
                                             {t('Common.Edit')}
                                         </button>
                                         <button 
                                             className="btn btn-danger" 
-                                            style={{padding: '5px 8px', fontSize: '11px'}}
+                                            style={{padding: '5px 8px', fontSize: '0.688rem'}}
                                             onClick={() => handleDelete(d)}
                                         >
                                             {t('Common.Delete')}

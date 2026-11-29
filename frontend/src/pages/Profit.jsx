@@ -68,7 +68,7 @@ export default function Profit({ period = 'monthly' }) {
                             <td style={{ ...c, color: 'var(--danger-color)' }}>{n(m.expenses)}</td>
                             <td style={{ ...c, color: 'var(--danger-color)' }}>
                                 {n(m.salaries)}
-                                {!m.salariesFinal && <span style={{ fontSize: '11px', color: 'var(--gray-500)' }}> (تقديري)</span>}
+                                {!m.salariesFinal && <span style={{ fontSize: '0.688rem', color: 'var(--gray-500)' }}> (تقديري)</span>}
                             </td>
                             <td style={netStyle(m.net)}>{n(m.net)}</td>
                         </tr>
