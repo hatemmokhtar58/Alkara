@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api from '../api';
 import PeriodPicker from '../components/PeriodPicker';
 import PageTabs from '../components/PageTabs';
+import Sar from '../components/Sar';
 import { usePeriod, periodQuery } from '../components/period';
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -24,7 +25,7 @@ export default function Profit({ period = 'monthly' }) {
         return () => { cancelled = true; };
     }, [query]);
 
-    const n = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const n = (v) => <Sar value={v} />;
     const titles = { monthly: 'صافي الربح - شهري', yearly: 'صافي الربح - سنوي' };
     const months = report?.months || [];
     const totals = report?.totals;

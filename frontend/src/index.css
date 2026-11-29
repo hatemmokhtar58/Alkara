@@ -1876,3 +1876,7 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
 
 /* Small buttons inside table rows stay large enough to read and press */
 .data-table .btn { font-size: 0.9rem !important; padding: 0.35rem 0.8rem !important; min-height: 2.1rem; white-space: nowrap; }
+
+/* Amounts: the riyal symbol after the number (to its left in Arabic) */
+.sar { white-space: nowrap; }
+.sar::after { content: '\00a0\20C1'; font-size: 0.85em; font-weight: 600; }

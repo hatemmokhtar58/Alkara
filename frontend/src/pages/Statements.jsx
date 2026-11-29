@@ -3,6 +3,7 @@ import api from '../api';
 import { useTranslation } from 'react-i18next';
 import PeriodPicker from '../components/PeriodPicker';
 import PageTabs from '../components/PageTabs';
+import Sar from '../components/Sar';
 import { usePeriod, periodQuery } from '../components/period';
 
 const CATEGORY_LABELS = { Fuel: 'بنزين', Oil: 'زيت', Wash: 'غسيل', Maintenance: 'صيانة', Other: 'أخرى' };
@@ -30,7 +31,7 @@ const Statements = ({ period = 'daily' }) => {
     }, [query]);
 
     const fmtTime = (str) => str ? new Date(str).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) : '-';
-    const n = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const n = (v) => <Sar value={v} />;
 
     const titles = { daily: 'كشف حساب السائقين - يومي', monthly: 'كشف حساب السائقين - شهري', yearly: 'كشف حساب السائقين - سنوي' };
     const groups = report?.drivers || [];

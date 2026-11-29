@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api from '../api';
 import { useToast } from '../context/ToastContext';
+import Sar from '../components/Sar';
 import { SOURCE_LABELS } from '../components/paymentSources';
 
 
@@ -93,7 +94,7 @@ export default function Salaries() {
     if (!window.confirm(message)) return;
     try {
       const res = await api.post('/Salaries/pay', { year, month, driverIds });
-      showToast(`تم صرف ${res.data.paid} راتب بإجمالي ${res.data.total}`, 'success');
+      showToast(`تم صرف ${res.data.paid} راتب بإجمالي ${res.data.total} ⃁`, 'success');
       fetchSalaries();
     } catch {
       // shown by the global error handler
@@ -116,7 +117,7 @@ export default function Salaries() {
   const sub = { background: 'var(--gray-800)', color: '#fff', fontWeight: 800 };
   const inputStyle = { width: '70px', textAlign: 'center', border: '1px solid var(--border-color)', borderRadius: '4px', padding: '4px', fontSize: '0.9rem' };
   // 3,016 or 12.5: thousands separated, no trailing .0
-  const fmt = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const fmt = (n) => <Sar value={n} />;
   const fmtDate = (str) => str ? new Date(str).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short' }) : '-';
 
   const drivers = data?.drivers || [];
@@ -227,7 +228,7 @@ export default function Salaries() {
                   </td>
                   <td style={{ ...c, color: 'var(--danger-color)' }}>{fmt(d.totalExpenses)}</td>
                   <td style={c}>{fmt(d.netIncome)}</td>
-                  {d.isPaid ? <td style={c}>{fmt(d.commissionPercent)}</td> : numberCell(d, 'commissionPercent', String(data?.defaultCommissionPercent ?? ''))}
+                  {d.isPaid ? <td style={c}>{Number(d.commissionPercent || 0)}</td> : numberCell(d, 'commissionPercent', String(data?.defaultCommissionPercent ?? ''))}
                   <td style={c}>{fmt(d.commission)}</td>
                   {numberCell(d, 'allowances', '0')}
                   {numberCell(d, 'deductions', '0')}

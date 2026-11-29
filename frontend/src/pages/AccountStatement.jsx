@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
+import Sar from '../components/Sar';
 import PremiumSelect from '../components/PremiumSelect';
 
 const AccountStatement = () => {
@@ -180,10 +181,10 @@ const AccountStatement = () => {
                                     <tr key={tr.id}>
                                         <td>{formatDate(tr.transactionDate)}</td>
                                         <td>{tr.description}</td>
-                                        <td style={{ textAlign: 'center', color: tr.amount > 0 ? 'var(--danger-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount > 0 ? tr.amount : '-'}</td>
-                                        <td style={{ textAlign: 'center', color: tr.amount < 0 ? 'var(--success-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount < 0 ? Math.abs(tr.amount) : '-'}</td>
+                                        <td style={{ textAlign: 'center', color: tr.amount > 0 ? 'var(--danger-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount > 0 ? <Sar value={tr.amount} /> : '-'}</td>
+                                        <td style={{ textAlign: 'center', color: tr.amount < 0 ? 'var(--success-light)' : 'inherit', fontWeight: 'bold' }}>{tr.amount < 0 ? <Sar value={Math.abs(tr.amount)} /> : '-'}</td>
                                         <td style={{ textAlign: 'center', fontWeight: 'bold' }} dir="ltr">
-                                            <span style={{ color: tr.currentBalance > 0 ? 'var(--danger-light)' : tr.currentBalance < 0 ? 'var(--success-light)' : 'inherit' }}>{Math.abs(tr.currentBalance)}</span>
+                                            <span style={{ color: tr.currentBalance > 0 ? 'var(--danger-light)' : tr.currentBalance < 0 ? 'var(--success-light)' : 'inherit' }}><Sar value={Math.abs(tr.currentBalance)} /></span>
                                             <span style={{ fontSize: '0.8rem', marginLeft: '6px', color: 'var(--gray-500)' }}>{getBalanceLabel(tr.currentBalance)}</span>
                                         </td>
                                     </tr>
@@ -194,8 +195,8 @@ const AccountStatement = () => {
                                 {periodTransactions.length > 0 && (
                                     <tr style={{ background: 'var(--gray-100)', fontWeight: 'bold' }}>
                                         <td colSpan="2">{t('Statements.Customer.Totals')}</td>
-                                        <td style={{ textAlign: 'center', color: 'var(--danger-light)' }}>{totalDebit}</td>
-                                        <td style={{ textAlign: 'center', color: 'var(--success-light)' }}>{totalCredit}</td>
+                                        <td style={{ textAlign: 'center', color: 'var(--danger-light)' }}><Sar value={totalDebit} /></td>
+                                        <td style={{ textAlign: 'center', color: 'var(--success-light)' }}><Sar value={totalCredit} /></td>
                                         <td></td>
                                     </tr>
                                 )}

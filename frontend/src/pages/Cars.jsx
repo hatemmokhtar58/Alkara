@@ -362,19 +362,19 @@ const Cars = () => {
                                     <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px'}}>
                                         <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
                                             <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.Today')}</span>
-                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.today}</span>
+                                            <span className="sar" style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.today}</span>
                                         </div>
                                         <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
                                             <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Drivers.WeekIncome')}</span>
-                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.week}</span>
+                                            <span className="sar" style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.week}</span>
                                         </div>
                                         <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
                                             <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisMonth')}</span>
-                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.month}</span>
+                                            <span className="sar" style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.month}</span>
                                         </div>
                                         <div style={{backgroundColor: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--danger-bg-dark)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 1px 2px rgba(0,0,0,0.02)'}}>
                                             <span style={{color: 'var(--danger-darker)', fontSize: '0.9rem'}}>{t('Statements.Ranges.ThisYear')}</span>
-                                            <span style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.year}</span>
+                                            <span className="sar" style={{fontWeight: 'bold', color: 'var(--danger-color)', fontSize: '1.1rem'}}>{carStatsData?.expenses?.year}</span>
                                         </div>
                                     </div>
                                 </div>

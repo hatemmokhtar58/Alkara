@@ -4,6 +4,7 @@ import PremiumSelect from '../components/PremiumSelect';
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../context/ToastContext';
+import Sar from '../components/Sar';
 import { canCorrect } from '../utils/permissions';
 
 const DEPOSIT_TYPES = ['CashDeposit', 'TransferDeposit'];
@@ -99,7 +100,7 @@ const Wallet = () => {
                 // Customers who owe first (biggest debt on top), then those with credit
                 const open = customers.filter(c => c.walletBalance !== 0)
                     .sort((a, b) => b.walletBalance - a.walletBalance);
-                const money = (v) => Number(Math.abs(v)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+                const money = (v) => <Sar value={Math.abs(v)} />;
                 return (
                     <div className="card">
                         <h3 className="card-title">العملاء الذين لديهم مديونية أو رصيد</h3>

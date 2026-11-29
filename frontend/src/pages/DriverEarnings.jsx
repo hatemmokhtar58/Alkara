@@ -3,6 +3,7 @@ import api from '../api';
 import { useTranslation } from 'react-i18next';
 import PeriodPicker from '../components/PeriodPicker';
 import { usePeriod, periodQuery } from '../components/period';
+import Sar from '../components/Sar';
 import { SOURCE_LABELS } from '../components/paymentSources';
 
 
@@ -30,7 +31,7 @@ const DriverEarnings = () => {
     }, [query]);
 
     const fmtDate = (str) => str ? new Date(str).toLocaleDateString(locale, { day: 'numeric', month: 'short' }) : '-';
-    const n = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const n = (v) => <Sar value={v} />;
 
     const drivers = report?.drivers || [];
     const totals = report?.totals;
@@ -81,7 +82,7 @@ const DriverEarnings = () => {
                                     <td style={c}>{n(d.tripsValue)}</td>
                                     <td style={{ ...c, fontWeight: 700, color: 'var(--success-color)' }}>{n(d.collected)}</td>
                                     <td style={{ ...c, color: 'var(--danger-color)' }}>{n(d.fuel)}</td>
-                                    <td style={c}>{n(d.commissionPercent)}%</td>
+                                    <td style={c}>{Number(d.commissionPercent || 0)}%</td>
                                     <td style={{ ...c, fontWeight: 700 }}>{n(d.commission)}</td>
                                     <td style={c}>{n(d.outstanding)}</td>
                                 </tr>
