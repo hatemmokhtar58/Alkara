@@ -133,7 +133,7 @@ const Users = () => {
                                     <td style={{fontWeight: 'bold'}}>{u.username}</td>
                                     <td>
                                         <span className={`badge ${u.role === 'Admin' ? 'badge-ongoing' : 'badge-completed'}`}>
-                                            {u.role}
+                                            {u.role === 'Admin' ? 'مدير' : 'موظف'}
                                         </span>
                                     </td>
                                     <td>
@@ -172,16 +172,16 @@ const Users = () => {
                                 <label className="form-label">
                                     {editingUser ? 'كلمة مرور جديدة (اتركها فارغة لعدم التغيير)' : t('Users.Password')}
                                 </label>
-                                <input className="form-control" type="password" value={password} onChange={e => setPassword(e.target.value)} required={!editingUser} minLength={8} autoComplete="new-password" />
-                                <small style={{ color: 'var(--text-muted)' }}>8 أحرف على الأقل. سيغيّرها المستخدم بنفسه عند أول دخول.</small>
+                                <input className="form-control" type="password" value={password} onChange={e => setPassword(e.target.value)} required={!editingUser} autoComplete="new-password" />
+                                <small style={{ color: 'var(--text-muted)' }}>سيغيّرها المستخدم بنفسه عند أول دخول.</small>
                             </div>
 
                             <div className="form-group">
                                 <label className="form-label">{t('Users.Role')}</label>
                                 <PremiumSelect 
                                     options={[
-                                        { value: 'Admin', label: 'Admin' },
-                                        { value: 'Employee', label: 'Employee' }
+                                        { value: 'Admin', label: 'مدير' },
+                                        { value: 'Employee', label: 'موظف' }
                                     ]}
                                     value={role}
                                     onChange={setRole}

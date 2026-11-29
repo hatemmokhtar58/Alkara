@@ -2,8 +2,6 @@ import { useState } from 'react';
 import api from '../api';
 import { useToast } from '../context/ToastContext';
 
-const MIN_LENGTH = 8;
-
 // Shown instead of the app when the account must pick a new password, or when the user opens it from the menu.
 const ChangePassword = ({ forced, onDone, onCancel, onLogout }) => {
     const { showToast } = useToast();
@@ -14,8 +12,8 @@ const ChangePassword = ({ forced, onDone, onCancel, onLogout }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (newPassword.length < MIN_LENGTH) {
-            showToast(`كلمة المرور يجب أن تكون ${MIN_LENGTH} أحرف على الأقل.`, 'error');
+        if (!newPassword.trim()) {
+            showToast('كلمة المرور مطلوبة.', 'error');
             return;
         }
         if (newPassword !== confirmPassword) {
@@ -49,7 +47,7 @@ const ChangePassword = ({ forced, onDone, onCancel, onLogout }) => {
                             <input type="password" className="form-control" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required autoComplete="current-password" />
                         </div>
                         <div className="form-group">
-                            <label className="form-label">كلمة المرور الجديدة ({MIN_LENGTH} أحرف على الأقل)</label>
+                            <label className="form-label">كلمة المرور الجديدة</label>
                             <input type="password" className="form-control" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required autoComplete="new-password" />
                         </div>
                         <div className="form-group">

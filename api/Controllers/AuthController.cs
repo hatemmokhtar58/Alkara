@@ -16,7 +16,6 @@ namespace api.Controllers
     public class AuthController : ControllerBase
     {
         public const string TokenVersionClaim = "token_version";
-        public const int MinPasswordLength = 8;
 
         private readonly AppDbContext _context;
         private readonly IConfiguration _configuration;
@@ -108,11 +107,13 @@ namespace api.Controllers
             return Ok(new { Token = GenerateJwtToken(user), User = ToDto(user) });
         }
 
+        // Any non-empty password is accepted: the staff asked for simple passwords. Login rate limiting
+        // still slows down guessing.
         public static string? ValidateNewPassword(string? password)
         {
-            if (string.IsNullOrWhiteSpace(password) || password.Length < MinPasswordLength)
+            if (string.IsNullOrWhiteSpace(password))
             {
-                return $"كلمة المرور يجب أن تكون {MinPasswordLength} أحرف على الأقل.";
+                return "كلمة المرور مطلوبة.";
             }
             return null;
         }

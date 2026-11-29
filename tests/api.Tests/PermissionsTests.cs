@@ -100,8 +100,8 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
         Assert.Equal(HttpStatusCode.Forbidden, blocked.StatusCode);
         Assert.Contains("MustChangePassword", await blocked.Content.ReadAsStringAsync());
 
-        var tooShort = await employee.PostAsJsonAsync("/api/Auth/change-password", new { currentPassword = "Given-Pass-1", newPassword = "short" });
-        Assert.Equal(HttpStatusCode.BadRequest, tooShort.StatusCode);
+        var empty = await employee.PostAsJsonAsync("/api/Auth/change-password", new { currentPassword = "Given-Pass-1", newPassword = "   " });
+        Assert.Equal(HttpStatusCode.BadRequest, empty.StatusCode);
 
         var changed = await employee.PostAsJsonAsync("/api/Auth/change-password", new { currentPassword = "Given-Pass-1", newPassword = "Own-Pass-123" });
         Assert.Equal(HttpStatusCode.OK, changed.StatusCode);
@@ -134,7 +134,9 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
 
         Assert.Equal(HttpStatusCode.Created, (await admin.PostAsJsonAsync("/api/Users", new { username, password = "Good-Pass-1", role = "Employee", permissions = "trips" })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/Users", new { username, password = "Good-Pass-1", role = "Employee", permissions = "" })).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/Users", new { username = Unique("pw"), password = "123456", role = "Employee", permissions = "" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/Users", new { username = Unique("pw"), password = "", role = "Employee", permissions = "trips" })).StatusCode);
+        // Simple passwords are allowed on purpose (requested by the staff).
+        Assert.Equal(HttpStatusCode.Created, (await admin.PostAsJsonAsync("/api/Users", new { username = Unique("simple"), password = "1", role = "Employee", permissions = "trips" })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/Users", new { username = Unique("role"), password = "Good-Pass-1", role = "Owner", permissions = "" })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await admin.PostAsJsonAsync("/api/Users", new { username = "  ", password = "Good-Pass-1", role = "Employee", permissions = "" })).StatusCode);
     }
