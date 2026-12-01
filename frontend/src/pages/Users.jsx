@@ -19,14 +19,15 @@ const Users = () => {
     const [role, setRole] = useState('Employee');
     const [userPerms, setUserPerms] = useState([]);
 
-    const availablePermissions = [
-        { key: 'trips', icon: '🚖' },
-        { key: 'fleet', icon: '🏢' },
-        { key: 'expenses', icon: '💰' },
-        { key: 'wallet', icon: '💳' },
-        { key: 'reports', icon: '📈' },
-        { key: 'corrections', icon: '🛠️' }
+    // One permission per page (the keys the API checks), grouped the way the menu is
+    const permissionGroups = [
+        { title: 'التشغيل', keys: ['trips'] },
+        { title: 'البيانات', keys: ['drivers', 'customers', 'cars'] },
+        { title: 'المالية', keys: ['expenses', 'wallet', 'account-statement', 'cashbox', 'statement', 'profit'] },
+        { title: 'السائقين', keys: ['earnings', 'salaries'] },
+        { title: 'أخرى', keys: ['corrections'] },
     ];
+    const allPermissions = permissionGroups.flatMap(g => g.keys);
 
     useEffect(() => {
         fetchUsers();
@@ -160,7 +161,7 @@ const Users = () => {
 
             {modalOpen && (
                 <div className="modal-overlay">
-                    <div className="modal-content" style={{maxWidth: '550px'}}>
+                    <div className="modal-content" style={{maxWidth: '720px'}}>
                         <h2 style={{marginBottom:'1.5rem', color:'var(--primary-color)'}}>{editingUser ? t('Users.EditPermissions') : t('Users.AddBtn')}</h2>
                         <form onSubmit={handleSubmit}>
                             <div className="form-group">
@@ -191,16 +192,23 @@ const Users = () => {
                             {role !== 'Admin' && (
                             <div className="form-group">
                                 <label className="form-label" style={{display: 'block', marginBottom: '10px'}}>{t('Users.Permissions')}</label>
-                                <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px'}}>
-                                    {availablePermissions.map(p => (
-                                        <label key={p.key} style={{display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', background: userPerms.includes(p.key) ? 'var(--primary-bg)' : 'var(--gray-50)', borderRadius: '8px', border: userPerms.includes(p.key) ? '1px solid var(--primary-border)' : '1px solid var(--gray-200)', cursor: 'pointer'}}>
-                                            <input type="checkbox" checked={userPerms.includes(p.key)} onChange={() => togglePermission(p.key)} />
-                                            <span style={{fontSize: '0.875rem'}}>
-                                                {p.icon} {t(`Users.Keys.${p.key}`)}
-                                            </span>
-                                        </label>
-                                    ))}
+                                <div style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
+                                    <button type="button" className="btn" onClick={() => setUserPerms(allPermissions)}>تحديد الكل</button>
+                                    <button type="button" className="btn" onClick={() => setUserPerms([])}>إلغاء الكل</button>
                                 </div>
+                                {permissionGroups.map(group => (
+                                    <div key={group.title} className="perm-group">
+                                        <div className="perm-group-title">{group.title}</div>
+                                        <div className="perm-grid">
+                                            {group.keys.map(key => (
+                                                <label key={key} className={`perm-option ${userPerms.includes(key) ? 'checked' : ''}`}>
+                                                    <input type="checkbox" checked={userPerms.includes(key)} onChange={() => togglePermission(key)} />
+                                                    <span>{t(`Users.Keys.${key}`)}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                             )}
 

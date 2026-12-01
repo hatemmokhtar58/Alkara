@@ -9,7 +9,7 @@ namespace api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [RequirePermission(Permissions.Fleet)]
+    [RequirePermission(Permissions.Drivers)]
     public class DriversController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -22,7 +22,7 @@ namespace api.Controllers
         }
 
         // GET: api/Drivers
-        [RequirePermission(Permissions.Trips, Permissions.Fleet, Permissions.Expenses, Permissions.Wallet, Permissions.Reports)]
+        [RequireAnyPage]
         [HttpGet]
         public async Task<ActionResult> GetDrivers()
         {
@@ -40,7 +40,7 @@ namespace api.Controllers
         }
 
         // GET: api/Drivers/5/stats
-        [RequirePermission(Permissions.Fleet, Permissions.Reports)]
+        [RequirePermission(Permissions.Drivers, Permissions.Statement, Permissions.Earnings, Permissions.Salaries)]
         [HttpGet("{id}/stats")]
         public async Task<ActionResult<object>> GetDriverStats(int id)
         {

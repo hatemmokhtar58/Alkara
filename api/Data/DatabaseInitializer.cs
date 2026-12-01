@@ -18,6 +18,29 @@ namespace api.Data
             await context.Database.MigrateAsync();
             await SeedInitialAdminAsync(context, configuration, logger);
             await FlagDefaultPasswordsAsync(context, logger);
+            await SplitGroupPermissionsAsync(context, logger);
+        }
+
+        private const string PagePermissionsKey = "PagePermissions";
+
+        // Permissions used to cover groups of pages (fleet, reports). Once, give every user the page keys
+        // their old permissions covered, so nobody loses a page they could open before.
+        private static async Task SplitGroupPermissionsAsync(AppDbContext context, ILogger logger)
+        {
+            if (await context.AppSettings.AnyAsync(s => s.Key == PagePermissionsKey)) return;
+
+            var users = await context.Users.ToListAsync();
+            foreach (var user in users)
+            {
+                var keys = api.Auth.Permissions.Parse(user.Permissions).ToList();
+                // The wallet permission used to open the customer account statement too.
+                if (keys.Contains(api.Auth.Permissions.Wallet)) keys.Add(api.Auth.Permissions.AccountStatement);
+                user.Permissions = api.Auth.Permissions.Normalize(keys);
+            }
+
+            context.AppSettings.Add(new AppSetting { Key = PagePermissionsKey, Value = "done" });
+            await context.SaveChangesAsync();
+            logger.LogInformation("Permissions of {Count} user(s) now list one key per page.", users.Count);
         }
 
         // Older installs created accounts with the password "123456"; make their owners pick a new one.

@@ -9,7 +9,7 @@ namespace api.Controllers
     /// <summary>Report figures are computed here so pages do not download every trip and expense.</summary>
     [Route("api/[controller]")]
     [ApiController]
-    [RequirePermission(Permissions.Reports)]
+    [RequireAdmin] // each report below names its own page permission
     public class ReportsController : ControllerBase
     {
         private const string NoDriver = "بدون سائق";
@@ -72,6 +72,7 @@ namespace api.Controllers
         // Completed trips and expenses in the period, grouped by driver.
         // Debt is what was left unpaid when the trip ended (so a day's row always adds up);
         // Remaining is what the customer still owes on that trip today.
+        [RequirePermission(Permissions.Statement)]
         [HttpGet("statement")]
         public async Task<ActionResult> GetStatement([FromQuery] string? period, [FromQuery] int year, [FromQuery] int? month, [FromQuery] int? day)
         {
@@ -133,6 +134,7 @@ namespace api.Controllers
 
         // GET: api/Reports/cashbox?period=daily&year=2026&month=10&day=2
         // Cash in (cash trips, collections, deposits) and out (expenses, refunds of cancelled trips) for the period.
+        [RequirePermission(Permissions.Cashbox)]
         [HttpGet("cashbox")]
         public async Task<ActionResult> GetCashbox([FromQuery] string? period, [FromQuery] int year, [FromQuery] int? month, [FromQuery] int? day)
         {
@@ -217,6 +219,7 @@ namespace api.Controllers
         // GET: api/Reports/driver-earnings?period=monthly&year=2026&month=10
         // Customer money received in the period, matched to the trips it paid for (oldest unpaid trips first),
         // per driver, with the commission it earns. Outstanding is what customers still owe on each driver's trips today.
+        [RequirePermission(Permissions.Earnings, Permissions.Salaries)] // the salaries page shows what each driver collected
         [HttpGet("driver-earnings")]
         public async Task<ActionResult> GetDriverEarnings([FromQuery] string? period, [FromQuery] int year, [FromQuery] int? month, [FromQuery] int? day)
         {
@@ -295,6 +298,7 @@ namespace api.Controllers
         // GET: api/Reports/profit?period=monthly&year=2026&month=10 (or period=yearly)
         // Per month: revenue (value of finished trips) - expenses - drivers' salaries = net.
         // A month whose salaries are not all paid yet uses the salaries as they stand today.
+        [RequirePermission(Permissions.Profit)]
         [HttpGet("profit")]
         public async Task<ActionResult> GetProfit([FromQuery] string? period, [FromQuery] int year, [FromQuery] int? month)
         {

@@ -21,6 +21,7 @@ namespace api.Services
         /// <summary>
         /// Hourly: the first hour is charged in full, after that by the minute.
         /// Fixed: the agreed price. Discount and extra charge apply to both; the total never goes below zero.
+        /// Prices are whole riyals: 50 halalas and above round up, less rounds down.
         /// </summary>
         public static TripPrice Calculate(
             string pricingType, decimal? hourlyRate, decimal? fixedPrice,
@@ -39,7 +40,7 @@ namespace api.Services
             {
                 basePrice = fixedPrice ?? 0;
             }
-            basePrice = Math.Round(basePrice, 2, MidpointRounding.AwayFromZero);
+            basePrice = Math.Round(basePrice, 0, MidpointRounding.AwayFromZero);
 
             var discount = discountType switch
             {
@@ -50,7 +51,7 @@ namespace api.Services
             discount = Math.Round(Math.Min(discount, basePrice + extraCharge), 2, MidpointRounding.AwayFromZero);
 
             var total = Math.Max(0, basePrice + extraCharge - discount);
-            return new TripPrice(basePrice, discount, extraCharge, Math.Round(total, 2, MidpointRounding.AwayFromZero), (int)Math.Round(minutes));
+            return new TripPrice(basePrice, discount, extraCharge, Math.Round(total, 0, MidpointRounding.AwayFromZero), (int)Math.Round(minutes));
         }
     }
 }

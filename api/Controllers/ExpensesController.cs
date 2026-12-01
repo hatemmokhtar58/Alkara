@@ -24,7 +24,7 @@ namespace api.Controllers
         }
 
         // GET: api/Expenses?page=1&pageSize=50 - newest first
-        [RequirePermission(Permissions.Expenses, Permissions.Reports)]
+        [RequirePermission(Permissions.Expenses, Permissions.Cashbox, Permissions.Profit)]
         [HttpGet]
         public async Task<ActionResult> GetExpenses([FromQuery] int page = 1, [FromQuery] int pageSize = 50)
         {

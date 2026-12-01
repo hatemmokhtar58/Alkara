@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { canSeeMoney } from '../utils/permissions';
 import api from '../api';
 import PremiumSelect from '../components/PremiumSelect';
 import PremiumDatePicker from '../components/PremiumDatePicker';
@@ -35,10 +36,8 @@ const TripsLog = ({ userRole }) => {
 
     const userStr = localStorage.getItem('user') || '{}';
     const user = JSON.parse(userStr);
-    const pStr = user.permissions || user.Permissions || '';
-    const userPermissions = pStr ? pStr.split(',') : [];
     const role = userRole || user.role || user.Role || 'Employee';
-    const hasFinancePerm = userPermissions.includes('wallet') || userPermissions.includes('reports') || role === 'Admin';
+    const hasFinancePerm = canSeeMoney();
 
 
 

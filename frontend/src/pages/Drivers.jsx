@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
+import { canSeeMoney } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../context/ToastContext';
 
-const Drivers = ({ userRole }) => {
+const Drivers = () => {
     const { t } = useTranslation();
     const { showToast } = useToast();
     const [drivers, setDrivers] = useState([]);
@@ -17,13 +18,8 @@ const Drivers = ({ userRole }) => {
     const [selectedDriverStats, setSelectedDriverStats] = useState(null);
     const [selectedDriverName, setSelectedDriverName] = useState('');
     
-    const userStr = localStorage.getItem('user') || '{}';
-    const user = JSON.parse(userStr);
-    const pStr = user.permissions || user.Permissions || '';
-    const userPermissions = pStr ? pStr.split(',') : [];
-    const role = userRole || user.role || user.Role || 'Employee';
-    const hasFinancePerm = userPermissions.includes('wallet') || userPermissions.includes('reports') || role === 'Admin';
-    const hasReportsPerm = userPermissions.includes('reports') || role === 'Admin';
+    const hasFinancePerm = canSeeMoney();
+    const hasReportsPerm = canSeeMoney();
 
 
     

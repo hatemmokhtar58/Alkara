@@ -9,7 +9,7 @@ namespace api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [RequirePermission(Permissions.Fleet)]
+    [RequirePermission(Permissions.Cars)]
     public class CarsController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -21,14 +21,14 @@ namespace api.Controllers
             _clock = clock;
         }
 
-        [RequirePermission(Permissions.Trips, Permissions.Fleet, Permissions.Expenses, Permissions.Wallet, Permissions.Reports)]
+        [RequireAnyPage]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Car>>> GetCars()
         {
             return await _context.Cars.ToListAsync();
         }
 
-        [RequirePermission(Permissions.Fleet, Permissions.Reports)]
+        [RequirePermission(Permissions.Cars)]
         [HttpGet("{id}/stats")]
         public async Task<ActionResult<object>> GetCarStats(int id)
         {

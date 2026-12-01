@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 const isAdmin = () => {
     try { return JSON.parse(localStorage.getItem('user') || '{}').role === 'Admin'; } catch { return false; }
 };
-const money = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const money = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
 
 const Dashboard = () => {
     const { t, i18n } = useTranslation();
@@ -279,8 +279,9 @@ const Dashboard = () => {
 
         const discount = parseFloat(closeDiscount) || 0;
         const extra = parseFloat(closeExtra) || 0;
-        const total = Math.max(0, hoursCost - discount + extra);
-        return { hours, minutes, hoursCost: Math.round(hoursCost * 100) / 100, discount, extra, total: Math.round(total * 100) / 100 };
+        // Whole riyals, the way the server prices the trip: 50 halalas and above round up
+        const base = Math.round(hoursCost);
+        return { hours, minutes, hoursCost: base, discount, extra, total: Math.round(Math.max(0, base - discount + extra)) };
     };
 
     // Submit Close Trip

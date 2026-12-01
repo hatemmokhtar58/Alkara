@@ -9,7 +9,7 @@ namespace api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [RequirePermission(Permissions.Fleet)]
+    [RequirePermission(Permissions.Customers)]
     public class CustomersController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -21,7 +21,7 @@ namespace api.Controllers
             _clock = clock;
         }
 
-        [RequirePermission(Permissions.Trips, Permissions.Fleet, Permissions.Expenses, Permissions.Wallet, Permissions.Reports)]
+        [RequireAnyPage]
         [HttpGet]
         public async Task<ActionResult> GetCustomers()
         {
@@ -39,7 +39,7 @@ namespace api.Controllers
             return Ok(customers);
         }
 
-        [RequirePermission(Permissions.Fleet, Permissions.Reports, Permissions.Wallet)]
+        [RequirePermission(Permissions.Customers, Permissions.Wallet, Permissions.AccountStatement)]
         [HttpGet("{id}/stats")]
         public async Task<ActionResult<object>> GetCustomerStats(int id)
         {
@@ -63,7 +63,7 @@ namespace api.Controllers
             });
         }
 
-        [RequirePermission(Permissions.Fleet, Permissions.Trips)]
+        [RequirePermission(Permissions.Customers, Permissions.Trips)]
         [HttpPost]
         public async Task<ActionResult> PostCustomer(CustomerRequest request)
         {

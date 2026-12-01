@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { canSeeMoney } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
@@ -17,12 +18,7 @@ const Customers = () => {
     const [selectedCustomerStats, setSelectedCustomerStats] = useState(null);
     const [customerStatsData, setCustomerStatsData] = useState(null);
     
-    const userStr = localStorage.getItem('user') || '{}';
-    const user = JSON.parse(userStr);
-    const pStr = user.permissions || user.Permissions || '';
-    const userPermissions = pStr ? pStr.split(',') : [];
-    const role = user.role || user.Role || 'Employee';
-    const hasFinancePerm = userPermissions.includes('wallet') || userPermissions.includes('reports') || role === 'Admin';
+    const hasFinancePerm = canSeeMoney();
 
 
     

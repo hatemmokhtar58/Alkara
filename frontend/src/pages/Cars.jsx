@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { canSeeMoney, hasPermission } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
@@ -20,9 +21,7 @@ const Cars = () => {
     const [selectedCarStats, setSelectedCarStats] = useState(null);
     const [carStatsData, setCarStatsData] = useState(null);
 
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    const userPermissions = user.permissions ? user.permissions.split(',') : [];
-    const hasFinancePerm = userPermissions.includes('expenses') || userPermissions.includes('wallet') || userPermissions.includes('reports') || user.role === 'Admin';
+    const hasFinancePerm = canSeeMoney() || hasPermission('expenses');
 
     
     // Edit states

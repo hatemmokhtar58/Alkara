@@ -8,7 +8,7 @@ namespace api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [RequirePermission(Permissions.Reports)]
+    [RequirePermission(Permissions.Salaries)]
     public class SalariesController : ControllerBase
     {
         public const string DefaultCommissionKey = "Salaries.DefaultCommissionPercent";
@@ -306,12 +306,12 @@ namespace api.Controllers
 
         private bool MonthHasStarted(int year, int month) => _clock.Now >= new DateTime(year, month, 1);
 
-        /// <summary>The share of the monthly base salary for the days worked; a month counts as 30 days.</summary>
+        /// <summary>The share of the monthly base salary for the days worked; a month counts as 30 days. Whole riyals.</summary>
         public static decimal BasePayFor(decimal baseSalary, int workDays) =>
-            Math.Round(baseSalary * Math.Clamp(workDays, 0, MonthDays) / MonthDays, 2, MidpointRounding.AwayFromZero);
+            Math.Round(baseSalary * Math.Clamp(workDays, 0, MonthDays) / MonthDays, 0, MidpointRounding.AwayFromZero);
 
         public static decimal CommissionOn(decimal netIncome, decimal percent) =>
-            netIncome > 0 ? Math.Round(netIncome * percent / 100m, 2, MidpointRounding.AwayFromZero) : 0;
+            netIncome > 0 ? Math.Round(netIncome * percent / 100m, 0, MidpointRounding.AwayFromZero) : 0;
 
         private Task<decimal> GetDefaultCommissionAsync() => GetDefaultCommissionAsync(_context);
 

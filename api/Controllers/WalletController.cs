@@ -21,7 +21,7 @@ namespace api.Controllers
         }
 
         // GET: api/Wallet/{customerId}
-        [RequirePermission(Permissions.Wallet, Permissions.Reports)]
+        [RequirePermission(Permissions.Wallet, Permissions.AccountStatement)]
         [HttpGet("{customerId}")]
         public async Task<ActionResult> GetCustomerWallet(int customerId)
         {
@@ -52,7 +52,7 @@ namespace api.Controllers
         }
 
         // GET: api/Wallet/daily?date=2026-06-06
-        [RequirePermission(Permissions.Wallet, Permissions.Reports)]
+        [RequirePermission(Permissions.Wallet, Permissions.Cashbox)]
         [HttpGet("daily")]
         public async Task<ActionResult> GetDailyTransactions([FromQuery] string date)
         {

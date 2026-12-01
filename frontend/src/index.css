@@ -1907,3 +1907,11 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
   input::placeholder { color: transparent !important; }
 }
 .status-departed { background: var(--primary-bg-hover); color: var(--primary-dark); white-space: nowrap; }
+
+/* Users: one checkbox per page, grouped like the menu */
+.perm-group { margin-bottom: 0.9rem; }
+.perm-group-title { font-weight: 800; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; }
+.perm-option { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 1rem; }
+.perm-option.checked { background: var(--primary-bg); border-color: var(--primary-border); }
+.perm-option input { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }

@@ -31,33 +31,33 @@ import { useToast } from './context/ToastContext';
 
 const ADMIN = 'admin';
 
-// Every page, the permission that opens it, and where it shows: the top menu, or a group in the reports menu.
+// Every page, the permission that opens it (one key per page, the same keys the API checks), and where it shows: the top menu, or a group in the reports menu.
 // Pages without a menu are reached from tabs on a related page (daily / monthly / yearly, add / log);
 // `also` lists them so the menu entry stays highlighted there.
 const PAGES = [
   { path: '/', perm: 'trips', label: 'Sidebar.Dashboard', menu: 'main', element: () => <Dashboard /> },
   { path: '/trips-log', perm: 'trips', label: 'Sidebar.TripsLog', menu: 'main', element: () => <TripsLog /> },
   { path: '/trip-create', perm: 'trips', element: () => <CreateTrip /> },
-  { path: '/drivers', perm: 'fleet', label: 'Sidebar.Drivers', menu: 'main', element: () => <Drivers /> },
-  { path: '/customers', perm: 'fleet', label: 'Sidebar.Customers', menu: 'main', element: () => <Customers /> },
-  { path: '/cars', perm: 'fleet', label: 'Sidebar.Cars', menu: 'main', element: () => <Cars /> },
+  { path: '/drivers', perm: 'drivers', label: 'Sidebar.Drivers', menu: 'main', element: () => <Drivers /> },
+  { path: '/customers', perm: 'customers', label: 'Sidebar.Customers', menu: 'main', element: () => <Customers /> },
+  { path: '/cars', perm: 'cars', label: 'Sidebar.Cars', menu: 'main', element: () => <Cars /> },
   { path: '/expenses-log', perm: 'expenses', label: 'Sidebar.Expenses', menu: 'main', also: ['/expense-create'], element: () => <ExpensesLog /> },
   { path: '/expense-create', perm: 'expenses', element: () => <CreateExpense /> },
   { path: '/wallet', perm: 'wallet', label: 'Sidebar.Wallet', menu: 'main', element: () => <Wallet /> },
   { path: '/users', perm: ADMIN, label: 'Sidebar.Users', menu: 'main', element: () => <Users /> },
 
-  { path: '/daily-report', perm: 'reports', text: 'حركة الصندوق', menu: 'reports', group: 'المالية', also: ['/monthly-report', '/yearly-report'], element: () => <DailyReport period="daily" /> },
-  { path: '/monthly-report', perm: 'reports', element: () => <DailyReport period="monthly" /> },
-  { path: '/yearly-report', perm: 'reports', element: () => <DailyReport period="yearly" /> },
-  { path: '/statement-daily', perm: 'reports', text: 'كشف حساب السائقين', menu: 'reports', group: 'المالية', also: ['/statement-monthly', '/statement-yearly'], element: () => <Statements period="daily" /> },
-  { path: '/statement-monthly', perm: 'reports', element: () => <Statements period="monthly" /> },
-  { path: '/statement-yearly', perm: 'reports', element: () => <Statements period="yearly" /> },
-  { path: '/profit-monthly', perm: 'reports', text: 'صافي الربح', menu: 'reports', group: 'المالية', also: ['/profit-yearly'], element: () => <Profit period="monthly" /> },
-  { path: '/profit-yearly', perm: 'reports', element: () => <Profit period="yearly" /> },
-  { path: '/account-statement', perm: 'wallet', label: 'Sidebar.AccountStatement', menu: 'reports', group: 'المالية', element: () => <AccountStatement /> },
-  { path: '/driver-earnings', perm: 'reports', text: 'إيراد السائقين', menu: 'reports', group: 'السائقين', element: () => <DriverEarnings /> },
-  { path: '/salaries', perm: 'reports', label: 'Sidebar.Salaries', menu: 'reports', group: 'السائقين', also: ['/salaries-yearly'], element: () => <Salaries /> },
-  { path: '/salaries-yearly', perm: 'reports', element: () => <SalariesYearly /> },
+  { path: '/daily-report', perm: 'cashbox', text: 'حركة الصندوق', menu: 'reports', group: 'المالية', also: ['/monthly-report', '/yearly-report'], element: () => <DailyReport period="daily" /> },
+  { path: '/monthly-report', perm: 'cashbox', element: () => <DailyReport period="monthly" /> },
+  { path: '/yearly-report', perm: 'cashbox', element: () => <DailyReport period="yearly" /> },
+  { path: '/statement-daily', perm: 'statement', text: 'كشف حساب السائقين', menu: 'reports', group: 'المالية', also: ['/statement-monthly', '/statement-yearly'], element: () => <Statements period="daily" /> },
+  { path: '/statement-monthly', perm: 'statement', element: () => <Statements period="monthly" /> },
+  { path: '/statement-yearly', perm: 'statement', element: () => <Statements period="yearly" /> },
+  { path: '/profit-monthly', perm: 'profit', text: 'صافي الربح', menu: 'reports', group: 'المالية', also: ['/profit-yearly'], element: () => <Profit period="monthly" /> },
+  { path: '/profit-yearly', perm: 'profit', element: () => <Profit period="yearly" /> },
+  { path: '/account-statement', perm: 'account-statement', label: 'Sidebar.AccountStatement', menu: 'reports', group: 'المالية', element: () => <AccountStatement /> },
+  { path: '/driver-earnings', perm: 'earnings', text: 'إيراد السائقين', menu: 'reports', group: 'السائقين', element: () => <DriverEarnings /> },
+  { path: '/salaries', perm: 'salaries', label: 'Sidebar.Salaries', menu: 'reports', group: 'السائقين', also: ['/salaries-yearly'], element: () => <Salaries /> },
+  { path: '/salaries-yearly', perm: 'salaries', element: () => <SalariesYearly /> },
   { path: '/sms-log', perm: ADMIN, text: 'سجل الرسائل', menu: 'reports', group: 'السجلات', element: () => <SmsLog /> },
   { path: '/audit-log', perm: ADMIN, text: 'سجل التعديلات', menu: 'reports', group: 'السجلات', element: () => <AuditLog /> },
 ];

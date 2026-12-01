@@ -37,6 +37,13 @@ namespace api.Auth
         }
     }
 
+    /// <summary>Any page permission: for the driver, car and customer lists that every page's pickers read.</summary>
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = false)]
+    public class RequireAnyPageAttribute : RequirePermissionAttribute
+    {
+        public RequireAnyPageAttribute() : base(Permissions.Pages) { }
+    }
+
     /// <summary>Only users with the Admin role.</summary>
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = false)]
     public class RequireAdminAttribute : RequirePermissionAttribute

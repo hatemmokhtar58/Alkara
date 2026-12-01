@@ -17,6 +17,44 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
     private static string Unique(string prefix) => prefix + Guid.NewGuid().ToString("N")[..6];
 
     [Fact]
+    public async Task EachPage_HasItsOwnPermission()
+    {
+        const string period = "period=yearly&year=2026";
+        var cashier = await _factory.CreateEmployeeClientAsync(Unique("cash"), "cashbox");
+
+        Assert.Equal(HttpStatusCode.OK, (await cashier.GetAsync($"/api/Reports/cashbox?{period}")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await cashier.GetAsync("/api/Drivers")).StatusCode); // lists for the pickers
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.GetAsync($"/api/Reports/statement?{period}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.GetAsync($"/api/Reports/profit?{period}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.GetAsync($"/api/Reports/driver-earnings?{period}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.GetAsync("/api/Salaries?month=1&year=2026")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.PostAsJsonAsync("/api/Drivers", new { name = "سائق", phone = "0500000009" })).StatusCode);
+
+        // Cars without drivers or customers
+        var garage = await _factory.CreateEmployeeClientAsync(Unique("cars"), "cars");
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await garage.PostAsJsonAsync("/api/Cars", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await garage.PostAsJsonAsync("/api/Drivers", new { name = "سائق", phone = "0500000008" })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await garage.DeleteAsync("/api/Customers/1")).StatusCode);
+
+        // The account statement reads a wallet but cannot deposit into it
+        var auditor = await _factory.CreateEmployeeClientAsync(Unique("stmt"), "account-statement");
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await auditor.GetAsync("/api/Wallet/1")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await auditor.PostAsJsonAsync("/api/Wallet/Deposit", new { })).StatusCode);
+    }
+
+    [Fact]
+    public async Task OldGroupPermissions_BecomeTheirPages()
+    {
+        var username = Unique("old");
+        var employee = await _factory.CreateEmployeeClientAsync(username, "fleet", "reports");
+
+        var me = await employee.GetFromJsonAsync<Me>("/api/Auth/me");
+        Assert.Equal("drivers,customers,cars,cashbox,statement,profit,earnings,salaries", me!.Permissions);
+        Assert.Equal(HttpStatusCode.OK, (await employee.GetAsync("/api/Reports/profit?period=yearly&year=2026")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await employee.GetAsync("/api/Salaries?month=1&year=2026")).StatusCode);
+    }
+
+    [Fact]
     public async Task TripsOnlyEmployee_IsLimitedToTripWork()
     {
         var employee = await _factory.CreateEmployeeClientAsync(Unique("trips"), "trips");

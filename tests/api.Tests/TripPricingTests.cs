@@ -10,7 +10,8 @@ public class TripPricingTests
     [InlineData(10, 100)]   // under an hour: full first hour
     [InlineData(60, 100)]   // exactly an hour
     [InlineData(90, 150)]   // then by the minute
-    [InlineData(125, 208.33)]
+    [InlineData(125, 208)]   // 208.33: under 50 halalas rounds down
+    [InlineData(100, 167)]   // 166.67: 50 halalas and above rounds up
     public void Hourly_ChargesTheFirstHourInFullThenByTheMinute(int minutes, decimal expected)
     {
         var price = TripPricing.Calculate(PricingTypes.Hourly, 100, null, Start, Start.AddMinutes(minutes), DiscountTypes.None, 0, 0);

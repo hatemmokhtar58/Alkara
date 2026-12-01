@@ -43,7 +43,7 @@ namespace api.Controllers
         }
 
         // GET: api/Trips?status=Scheduled,Ongoing - without a status every trip is returned
-        [RequirePermission(Permissions.Trips, Permissions.Reports, Permissions.Fleet)]
+        [RequirePermission(Permissions.Trips, Permissions.Drivers, Permissions.Customers, Permissions.Cars, Permissions.Cashbox, Permissions.Statement, Permissions.Profit, Permissions.Earnings, Permissions.Salaries)]
         [HttpGet]
         public async Task<ActionResult> GetTrips([FromQuery] string? status)
         {
@@ -55,7 +55,7 @@ namespace api.Controllers
         }
 
         // GET: api/Trips/log?page=1&pageSize=50&search=&status= - one page of the trips log, newest first
-        [RequirePermission(Permissions.Trips, Permissions.Reports, Permissions.Fleet)]
+        [RequirePermission(Permissions.Trips, Permissions.Drivers, Permissions.Customers, Permissions.Cars, Permissions.Cashbox, Permissions.Statement, Permissions.Profit, Permissions.Earnings, Permissions.Salaries)]
         [HttpGet("log")]
         public async Task<ActionResult> GetTripsLog([FromQuery] int page = 1, [FromQuery] int pageSize = 50, [FromQuery] string? search = null, [FromQuery] string? status = null)
         {
