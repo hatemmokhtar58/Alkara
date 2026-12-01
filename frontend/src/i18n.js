@@ -5,7 +5,8 @@ const resources = {
   ar: {
     translation: {
       "Status": {
-        "Scheduled": "مجدول",
+        "Scheduled": "جديد",
+        "Departed": "خرج من المكتب",
         "Ongoing": "جاري الآن",
         "Completed": "مكتمل",
         "Cancelled": "ملغي",
@@ -76,7 +77,8 @@ const resources = {
         "PerHour": "⃁/ساعة",
         "StatusAvailable": "متاح",
         "StatusBusy": "مشغول",
-        "StatusScheduled": "مجدول",
+        "StatusScheduled": "جديد",
+        "StatusDeparted": "خرج من المكتب",
         "NoDrivers": "لا يوجد سائقون مسجلون",
         "Col": {
           "Driver": "السائق",
@@ -448,7 +450,8 @@ const resources = {
   en: {
     translation: {
       "Status": {
-        "Scheduled": "Scheduled",
+        "Scheduled": "New",
+        "Departed": "Left the office",
         "Ongoing": "Ongoing",
         "Completed": "Completed",
         "Cancelled": "Cancelled",
@@ -518,7 +521,8 @@ const resources = {
         "PerHour": "⃁/hr",
         "StatusAvailable": "Available",
         "StatusBusy": "Busy",
-        "StatusScheduled": "Scheduled",
+        "StatusScheduled": "New",
+        "StatusDeparted": "Left the office",
         "NoDrivers": "No drivers registered",
         "Col": {
           "Driver": "Driver",

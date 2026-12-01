@@ -1906,3 +1906,4 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
   input, select { border: none !important; background: none !important; box-shadow: none !important; color: #000 !important; }
   input::placeholder { color: transparent !important; }
 }
+.status-departed { background: var(--primary-bg-hover); color: var(--primary-dark); white-space: nowrap; }

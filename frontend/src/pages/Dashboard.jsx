@@ -110,6 +110,8 @@ const Dashboard = () => {
 
     const getStatusBadge = (driver, trip) => {
         if (trip?.status === 'Ongoing') return <span className="status-badge status-ongoing">{t('Dashboard.StatusBusy')}</span>;
+        // A booked trip is "new" until the driver leaves the office, then busy once it starts
+        if (trip?.status === 'Scheduled' && trip.departedAt) return <span className="status-badge status-departed">{t('Dashboard.StatusDeparted')}</span>;
         if (trip?.status === 'Scheduled') return <span className="status-badge status-scheduled">{t('Dashboard.StatusScheduled')}</span>;
         return <span className="status-badge status-available">{t('Dashboard.StatusAvailable')}</span>;
     };
@@ -367,7 +369,7 @@ const Dashboard = () => {
                 <div className="summary-card">
                     <div className="summary-label">المشاوير الجارية الآن</div>
                     <div className="summary-value">{trips.filter(x => x.status === 'Ongoing').length}</div>
-                    <div className="summary-note">والمجدولة: {trips.filter(x => x.status === 'Scheduled').length}</div>
+                    <div className="summary-note">والجديدة: {trips.filter(x => x.status === 'Scheduled').length}</div>
                 </div>
                 <div className="summary-card">
                         <div className="summary-label">إيراد اليوم</div>

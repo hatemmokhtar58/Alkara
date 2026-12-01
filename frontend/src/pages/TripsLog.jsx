@@ -147,9 +147,11 @@ const TripsLog = ({ userRole }) => {
         }
     };
 
-    const getStatusBadge = (status) => {
+    const getStatusBadge = (status, departedAt) => {
         switch(status){
-            case 'Scheduled': return <span className="badge badge-warning">{t('Status.Scheduled')}</span>;
+            case 'Scheduled': return departedAt
+                ? <span className="badge badge-primary">{t('Status.Departed')}</span>
+                : <span className="badge badge-warning">{t('Status.Scheduled')}</span>;
             case 'Ongoing': return <span className="badge badge-primary" style={{backgroundColor: 'var(--primary-color)', color: 'white'}}>{t('Status.Ongoing')}</span>;
             case 'Completed': return <span className="badge badge-success">{t('Status.Completed')}</span>;
             case 'Cancelled': return <span className="badge badge-danger">{t('Status.Cancelled')}</span>;
@@ -280,7 +282,7 @@ const TripsLog = ({ userRole }) => {
                                     )}
                                     {(!trip.scheduledFor && !trip.startTime) && '-'}
                                 </td>
-                                <td>{getStatusBadge(trip.status)}</td>
+                                <td>{getStatusBadge(trip.status, trip.departedAt)}</td>
                                 <td>{trip.status === 'Completed' ? (trip.paymentMethod === 'Wallet' ? t('TripsLog.WalletOption') : t('TripsLog.CashOption')) : '-'}</td>
                                 <td>
                                     {trip.status === 'Scheduled' && (
