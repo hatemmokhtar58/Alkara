@@ -25,7 +25,7 @@ const Users = () => {
         { title: 'البيانات', keys: ['drivers', 'customers', 'cars'] },
         { title: 'المالية', keys: ['expenses', 'wallet', 'account-statement', 'cashbox', 'statement', 'profit'] },
         { title: 'السائقين', keys: ['earnings', 'salaries'] },
-        { title: 'أخرى', keys: ['corrections'] },
+        { title: 'أخرى', keys: ['corrections', 'delete'] },
     ];
     const allPermissions = permissionGroups.flatMap(g => g.keys);
 

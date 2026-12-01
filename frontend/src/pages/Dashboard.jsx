@@ -10,6 +10,9 @@ import { Link } from 'react-router-dom';
 const isAdmin = () => {
     try { return JSON.parse(localStorage.getItem('user') || '{}').role === 'Admin'; } catch { return false; }
 };
+// Trip times arrive as Saudi time with an offset; a datetime-local input takes the first 16 characters.
+const toTimeInput = (v) => (v ? String(v).slice(0, 16) : '');
+const TIME_FIELDS = [['requestTime', 'وقت الحجز'], ['departedAt', 'وقت الخروج'], ['startTime', 'وقت المباشرة']];
 const money = (v) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
 
 const Dashboard = () => {
@@ -38,6 +41,7 @@ const Dashboard = () => {
     const [closeNotes, setCloseNotes] = useState('');
     const [closePaidAmount, setClosePaidAmount] = useState('');
     const [closeCollectionAmount, setCloseCollectionAmount] = useState('');
+    const [closeTimes, setCloseTimes] = useState({}); // an admin's corrections to the trip's times
 
     // Create trip modal
     const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -249,6 +253,7 @@ const Dashboard = () => {
         setCloseNotes('');
         setClosePaidAmount('');
         setCloseCollectionAmount('');
+        setCloseTimes(Object.fromEntries(TIME_FIELDS.map(([key]) => [key, toTimeInput(row.trip[key])])));
 
         // Auto-calculate extra charge for fixed-price trips exceeding 1 hour
         setCloseExtra('');
@@ -260,7 +265,8 @@ const Dashboard = () => {
     const getCloseTotals = () => {
         if (!closingTrip) return { hours: 0, minutes: 0, hoursCost: 0, discount: 0, extra: 0, total: 0 };
         const now = new Date();
-        const start = closingTrip.startTime ? new Date(closingTrip.startTime) : now;
+        // An admin's corrected start time prices the trip, as it will on the server
+        const start = closeTimes.startTime ? new Date(`${closeTimes.startTime}:00+03:00`) : closingTrip.startTime ? new Date(closingTrip.startTime) : now;
         const totalMin = Math.max(0, (now - start) / 60000);
         const hours = Math.floor(totalMin / 60);
         const minutes = Math.round(totalMin % 60);
@@ -306,6 +312,13 @@ const Dashboard = () => {
                 collectionAmount: parseFloat(closeCollectionAmount) || 0,
                 notes: closeNotes || null
             };
+            // Save an admin's time corrections first, so the server prices the trip from them
+            const times = Object.fromEntries(TIME_FIELDS
+                .filter(([key]) => closeTimes[key] && closeTimes[key] !== toTimeInput(closingTrip[key]))
+                .map(([key]) => [key, `${closeTimes[key]}:00`]));
+            if (isAdmin() && Object.keys(times).length > 0) {
+                await api.put(`/Trips/${closingTrip.id}?skipSms=true`, times);
+            }
             const res = await api.post(`/Trips/${closingTrip.id}/complete` + (!smsEnabled ? '?skipSms=true' : ''), completion);
 
             showToast(`${t('Dashboard.Msg.TripClosed')} (${res.data.finalTotal} ${t('Dashboard.Currency')})`, 'success');
@@ -515,11 +528,11 @@ const Dashboard = () => {
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '0.5rem', marginBottom: '0.8rem' }}>
                             <div style={{ background: 'var(--primary-bg)', borderRadius: '8px', padding: '0.5rem', textAlign: 'center', border: '1px solid var(--primary-border)' }}>
                                 <div style={{ fontSize: '0.8rem', color: 'var(--primary-dark)' }}>{t('Dashboard.Modal.StartTime')}</div>
-                                <div style={{ fontWeight: '700', fontSize: '1.05rem' }}>{formatTime(closingTrip.startTime)}</div>
+                                <div style={{ fontWeight: '700', fontSize: '1.05rem' }}>{formatTime(closeTimes.startTime ? `${closeTimes.startTime}:00+03:00` : closingTrip.startTime)}</div>
                             </div>
                             <div style={{ background: 'var(--info-bg)', borderRadius: '8px', padding: '0.5rem', textAlign: 'center', border: '1px solid var(--info-border)' }}>
                                 <div style={{ fontSize: '0.8rem', color: 'var(--primary-dark)' }}>{t('Dashboard.Col.Departure')}</div>
-                                <div style={{ fontWeight: '700', fontSize: '1.05rem' }}>{closingTrip.departedAt ? formatTime(closingTrip.departedAt) : '—'}</div>
+                                <div style={{ fontWeight: '700', fontSize: '1.05rem' }}>{closeTimes.departedAt ? formatTime(`${closeTimes.departedAt}:00+03:00`) : '—'}</div>
                             </div>
                             <div style={{ background: 'var(--warning-bg)', borderRadius: '8px', padding: '0.5rem', textAlign: 'center', border: '1px solid var(--warning-lighter)' }}>
                                 <div style={{ fontSize: '0.8rem', color: 'var(--warning-darker)' }}>{t('Dashboard.Modal.EndTime')}</div>
@@ -530,6 +543,22 @@ const Dashboard = () => {
                                 <div style={{ fontWeight: '700', fontSize: '1.05rem' }}>{totals.hours}:{String(totals.minutes).padStart(2, '0')}</div>
                             </div>
                         </div>
+
+                        {/* Admins may correct the trip's times before closing it; the price follows the start time */}
+                        {isAdmin() && (
+                            <div className="trip-times-edit">
+                                <div className="trip-times-title">تعديل أوقات المشوار (للمدير فقط)</div>
+                                <div className="trip-times-grid">
+                                    {TIME_FIELDS.map(([key, label]) => (
+                                        <label key={key}>
+                                            <span>{label}</span>
+                                            <input type="datetime-local" className="form-control" value={closeTimes[key] || ''}
+                                                onChange={e => setCloseTimes(prev => ({ ...prev, [key]: e.target.value }))} />
+                                        </label>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
                             {/* Rate */}

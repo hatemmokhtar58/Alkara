@@ -1915,3 +1915,10 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
 .perm-option { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 1rem; }
 .perm-option.checked { background: var(--primary-bg); border-color: var(--primary-border); }
 .perm-option input { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+
+/* Close trip: an admin's corrections to the trip's times */
+.trip-times-edit { border: 1px dashed var(--border-medium); border-radius: var(--border-radius-sm); padding: 0.6rem; margin-bottom: 0.8rem; }
+.trip-times-title { font-weight: 700; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+.trip-times-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; }
+.trip-times-grid label span { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+.trip-times-grid input { direction: ltr; }

@@ -18,6 +18,8 @@ namespace api.Auth
         public const string Salaries = "salaries";
         // Removing an expense or a wallet deposit entered by mistake. Admins always can; they grant it to others.
         public const string Corrections = "corrections";
+        // Deleting a driver, a customer or a car. Admins always can; they grant it to others.
+        public const string Delete = "delete";
 
         /// <summary>The pages. Any of them lets the user read the driver, car and customer lists its pickers need.</summary>
         public static readonly string[] Pages =
@@ -25,7 +27,7 @@ namespace api.Auth
             Trips, Drivers, Customers, Cars, Expenses, Wallet, AccountStatement, Cashbox, Statement, Profit, Earnings, Salaries
         };
 
-        public static readonly string[] All = Pages.Append(Corrections).ToArray();
+        public static readonly string[] All = Pages.Append(Corrections).Append(Delete).ToArray();
 
         // Before pages had their own keys, these two covered several pages each.
         public const string Fleet = "fleet";

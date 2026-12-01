@@ -103,6 +103,7 @@ namespace api.Controllers
             return NoContent();
         }
 
+        [RequirePermission(Permissions.Delete)]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCustomer(int id)
         {

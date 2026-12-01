@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { canSeeMoney, hasPermission } from '../utils/permissions';
+import { canDelete, canSeeMoney, hasPermission } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
@@ -272,13 +272,15 @@ const Cars = () => {
                                         >
                                             {t('Common.Edit')}
                                         </button>
-                                        <button 
-                                            className="btn btn-danger" 
-                                            style={{padding: '5px 8px', fontSize: '0.688rem'}}
-                                            onClick={() => handleDelete(c)}
-                                        >
-                                            {t('Common.Delete')}
-                                        </button>
+                                        {canDelete() && (
+                                            <button 
+                                                className="btn btn-danger" 
+                                                style={{padding: '5px 8px', fontSize: '0.688rem'}}
+                                                onClick={() => handleDelete(c)}
+                                            >
+                                                {t('Common.Delete')}
+                                            </button>
+                                        )}
                                     </div>
                                 </td>
                             </tr>

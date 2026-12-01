@@ -114,6 +114,7 @@ namespace api.Controllers
         }
 
         // DELETE: api/Drivers/5
+        [RequirePermission(Permissions.Delete)]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDriver(int id)
         {

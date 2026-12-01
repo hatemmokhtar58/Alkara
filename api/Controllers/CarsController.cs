@@ -125,6 +125,7 @@ namespace api.Controllers
         }
 
         // DELETE: api/Cars/5
+        [RequirePermission(Permissions.Delete)]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCar(int id)
         {

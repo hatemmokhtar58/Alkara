@@ -166,6 +166,31 @@ namespace api.Controllers
                 return BadRequest(new { message = "لا يمكن تعديل مشوار منتهي أو ملغي." });
             }
 
+            // An admin may correct when the trip was booked, when the driver left and when it started.
+            // An hourly trip is priced from the start time, so that follows the correction.
+            if (request.RequestTime.HasValue || request.DepartedAt.HasValue || request.StartTime.HasValue)
+            {
+                var user = CurrentUser.Get(HttpContext);
+                if (user == null || !CurrentUser.IsAdmin(user))
+                {
+                    return StatusCode(StatusCodes.Status403Forbidden, new { message = "تعديل أوقات المشوار للمدير فقط." });
+                }
+
+                var now = _clock.Now.AddMinutes(1);
+                var departedAt = request.DepartedAt ?? trip.DepartedAt;
+                var startTime = request.StartTime ?? trip.StartTime;
+                if (request.StartTime.HasValue && trip.Status != TripStatuses.Ongoing)
+                    return BadRequest(new { message = "المشوار لم يبدأ بعد." });
+                if (request.RequestTime > now || request.DepartedAt > now || request.StartTime > now)
+                    return BadRequest(new { message = "الوقت لا يمكن أن يكون في المستقبل." });
+                if (departedAt.HasValue && startTime.HasValue && departedAt > startTime)
+                    return BadRequest(new { message = "وقت الخروج لا يمكن أن يكون بعد وقت المباشرة." });
+
+                trip.RequestTime = request.RequestTime ?? trip.RequestTime;
+                trip.DepartedAt = departedAt;
+                trip.StartTime = startTime;
+            }
+
             var driverId = request.DriverId ?? trip.DriverId;
             var carId = request.CarId ?? trip.CarId;
             var pricingType = request.PricingType ?? trip.PricingType;

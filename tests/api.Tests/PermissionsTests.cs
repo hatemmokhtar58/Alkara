@@ -43,6 +43,43 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
     }
 
     [Fact]
+    public async Task Deleting_NeedsItsOwnPermission()
+    {
+        var admin = await _factory.CreateAdminClientAsync();
+        var first = await admin.CreateDriverAsync();
+        var second = await admin.CreateDriverAsync();
+
+        var editor = await _factory.CreateEmployeeClientAsync(Unique("edit"), "drivers", "customers", "cars");
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync($"/api/Drivers/{first}")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync("/api/Customers/1")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync("/api/Cars/1")).StatusCode);
+
+        var trusted = await _factory.CreateEmployeeClientAsync(Unique("del"), "drivers", "delete");
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await trusted.DeleteAsync($"/api/Drivers/{first}")).StatusCode);
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await admin.DeleteAsync($"/api/Drivers/{second}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task OnlyAnAdmin_CorrectsATripsTimes()
+    {
+        var admin = await _factory.CreateAdminClientAsync();
+        var trip = await admin.CreateTripAsync(await admin.CreateCustomerAsync(), await admin.CreateDriverAsync(), await admin.CreateCarAsync(), "Hourly", 100);
+
+        var employee = await _factory.CreateEmployeeClientAsync(Unique("time"), "trips");
+        Assert.Equal(HttpStatusCode.Forbidden, (await employee.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { departedAt = "2020-01-01T09:00:00" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await employee.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { notes = "ملاحظة" })).StatusCode);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { requestTime = "2020-01-01T08:00:00", departedAt = "2020-01-01T09:00:00" })).StatusCode);
+        // Not started yet, a time in the future, and leaving after the start are refused
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { startTime = "2020-01-01T10:00:00" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { departedAt = "2999-01-01T09:00:00" })).StatusCode);
+
+        (await admin.StartTripAsync(trip)).EnsureSuccessStatusCode();
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { startTime = "2019-12-31T10:00:00" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { startTime = "2020-01-01T10:00:00" })).StatusCode);
+    }
+
+    [Fact]
     public async Task OldGroupPermissions_BecomeTheirPages()
     {
         var username = Unique("old");

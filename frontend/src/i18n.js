@@ -428,6 +428,7 @@ const resources = {
             "earnings": "إيراد السائقين",
             "salaries": "الرواتب",
             "corrections": "تصحيح الأخطاء المالية (حذف مصروف أو إيداع)",
+            "delete": "حذف السائقين والعملاء والسيارات",
             "users": "إدارة المستخدمين"
         },
         "Actions": "الإجراءات"
@@ -877,6 +878,7 @@ const resources = {
             "earnings": "Drivers' earnings",
             "salaries": "Salaries",
             "corrections": "Financial corrections (delete an expense or deposit)",
+            "delete": "Delete drivers, customers and cars",
             "users": "User Management"
         },
         "Actions": "Actions"

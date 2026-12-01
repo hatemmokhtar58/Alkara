@@ -26,6 +26,11 @@ namespace api.Dtos
         public decimal? HourlyRate { get; set; }
         public decimal? FixedPrice { get; set; }
         public string? Notes { get; set; }
+
+        // Correcting the trip's times before it is closed: admins only.
+        public DateTime? RequestTime { get; set; }
+        public DateTime? DepartedAt { get; set; }
+        public DateTime? StartTime { get; set; }
     }
 
     public class CompleteTripRequest

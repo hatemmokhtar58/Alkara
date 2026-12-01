@@ -10,6 +10,8 @@ export const hasPermission = (key) => {
 };
 
 export const canCorrect = () => hasPermission('corrections');
+// Deleting a driver, a customer or a car
+export const canDelete = () => hasPermission('delete');
 
 // Pages that show money. Amounts on other pages (a trip's total, a driver's income) are shown only to users who have one of them.
 const MONEY_PAGES = ['wallet', 'account-statement', 'cashbox', 'statement', 'profit', 'earnings', 'salaries'];
