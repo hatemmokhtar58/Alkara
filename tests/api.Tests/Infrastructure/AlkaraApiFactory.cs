@@ -61,8 +61,16 @@ public class AlkaraApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public Task<HttpClient> CreateAdminClientAsync() => CreateClientAsAsync(AdminUsername, AdminPassword);
 
-    /// <summary>Creates an employee through the API and returns a client logged in as them (password already changed).</summary>
-    public async Task<HttpClient> CreateEmployeeClientAsync(string username, params string[] permissions)
+    /// <summary>
+    /// Creates an employee through the API and returns a client logged in as them (password already changed).
+    /// Each page given comes with everything done on it; see <see cref="CreateLimitedEmployeeClientAsync"/>.
+    /// </summary>
+    public Task<HttpClient> CreateEmployeeClientAsync(string username, params string[] permissions) =>
+        CreateLimitedEmployeeClientAsync(username, api.Auth.Permissions.WithActions(
+            api.Auth.Permissions.Normalize(permissions).Split(',', StringSplitOptions.RemoveEmptyEntries)).ToArray());
+
+    /// <summary>An employee with exactly the keys given: a page key alone only opens the page.</summary>
+    public async Task<HttpClient> CreateLimitedEmployeeClientAsync(string username, params string[] permissions)
     {
         var admin = await CreateAdminClientAsync();
         var created = await admin.PostAsJsonAsync("/api/Users", new

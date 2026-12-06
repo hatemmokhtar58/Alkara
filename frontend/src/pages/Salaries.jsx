@@ -5,6 +5,7 @@ import Sar from '../components/Sar';
 import PageTabs from '../components/PageTabs';
 import { SALARY_TABS } from '../components/salaryTabs';
 import { SOURCE_LABELS } from '../components/paymentSources';
+import { hasPermission } from '../utils/permissions';
 
 
 const readUser = () => {
@@ -126,10 +127,13 @@ export default function Salaries() {
   const totals = data?.totals;
   const unpaidCount = drivers.filter(d => !d.isPaid).length;
   const canPay = data?.canPay !== false;
+  // Changing a salary and paying it are separate permissions
+  const canEdit = hasPermission('salaries-edit');
+  const mayPay = hasPermission('salaries-pay');
 
   const numberCell = (d, field, placeholder) => (
     <td style={c}>
-      {d.isPaid ? fmt(d[field]) : (
+      {d.isPaid || !canEdit ? fmt(d[field]) : (
         <input type="number" min="0" value={edits[d.driverId]?.[field] ?? ''} placeholder={placeholder}
           onChange={(e) => setField(d.driverId, field, e.target.value)}
           onBlur={() => saveDriver(d.driverId)}
@@ -163,14 +167,14 @@ export default function Salaries() {
           </div>
           <div style={{ textAlign: 'center', marginRight: '12px' }}>
             <div style={{ fontSize: '0.7rem', color: 'var(--gray-500)', marginBottom: '3px' }}>النسبة الافتراضية %</div>
-            <input type="number" min="0" max="100" value={defaultPercent}
+            <input type="number" min="0" max="100" value={defaultPercent} disabled={!canEdit}
               onChange={(e) => setDefaultPercent(e.target.value)}
               onBlur={saveDefaultPercent}
               style={{ width: '60px', textAlign: 'center', fontWeight: '700', fontSize: '1.1rem', padding: '6px 4px', border: '1px solid var(--border-color)', borderRadius: '4px' }}
             />
           </div>
           <div className="no-print" style={{ display: 'flex', gap: '8px', marginRight: 'auto', marginTop: '14px' }}>
-            {unpaidCount > 0 && canPay && (
+            {unpaidCount > 0 && canPay && mayPay && (
               <button className="btn btn-success" onClick={() => pay(null)}>صرف رواتب الشهر</button>
             )}
             <button className="btn btn-primary" onClick={() => window.print()}>طباعة</button>
@@ -217,7 +221,7 @@ export default function Salaries() {
                   </td>
                   {numberCell(d, 'baseSalary')}
                   <td style={c}>
-                    {d.isPaid ? d.workDays : (
+                    {d.isPaid || !canEdit ? d.workDays : (
                       <input type="number" min="0" max="30" value={edits[d.driverId]?.workDays ?? ''} placeholder="30"
                         onChange={(e) => setField(d.driverId, 'workDays', e.target.value)}
                         onBlur={() => saveDriver(d.driverId)}
@@ -242,6 +246,8 @@ export default function Salaries() {
                         <span className="badge badge-success">صُرف في {fmtDate(d.paidAt)}</span>
                         {isAdmin && <button className="btn" style={{ padding: '2px 6px', fontSize: '0.688rem' }} onClick={() => unpay(d.driverId)}>فتح</button>}
                       </div>
+                    ) : !mayPay ? (
+                      <span style={{ fontSize: '0.688rem', color: 'var(--text-muted)' }}>لم يُصرف</span>
                     ) : canPay ? (
                       <button className="btn btn-success" style={{ padding: '3px 8px', fontSize: '0.75rem' }} onClick={() => pay([d.driverId])}>صرف</button>
                     ) : (

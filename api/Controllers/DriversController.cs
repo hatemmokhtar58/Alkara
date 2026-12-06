@@ -66,6 +66,7 @@ namespace api.Controllers
         }
 
         // POST: api/Drivers
+        [RequirePermission(Permissions.DriversAdd)]
         [HttpPost]
         public async Task<ActionResult<Driver>> PostDriver(DriverRequest request)
         {
@@ -78,6 +79,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetDrivers), new { id = driver.Id }, driver);
         }
 
+        [RequirePermission(Permissions.DriversEdit)]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutDriver(int id, DriverRequest request)
         {
@@ -98,6 +100,7 @@ namespace api.Controllers
         }
 
         // PUT: api/Drivers/5/status - manual availability; a driver on an ongoing trip stays busy
+        [RequirePermission(Permissions.DriversEdit)]
         [HttpPut("{id}/status")]
         public async Task<IActionResult> PutDriverStatus(int id, StatusRequest request)
         {
@@ -114,7 +117,7 @@ namespace api.Controllers
         }
 
         // DELETE: api/Drivers/5
-        [RequirePermission(Permissions.Delete)]
+        [RequireAdmin]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDriver(int id)
         {

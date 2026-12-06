@@ -82,6 +82,7 @@ namespace api.Controllers
         }
 
         // POST: api/Wallet/Deposit - money received from the customer (settles debt first, the rest is credit)
+        [RequirePermission(Permissions.WalletDeposit)]
         [HttpPost("Deposit")]
         public async Task<IActionResult> Deposit([FromBody] DepositRequest request)
         {

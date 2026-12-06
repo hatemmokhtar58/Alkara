@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { canSeeMoney } from '../utils/permissions';
+import { canSeeMoney, hasPermission } from '../utils/permissions';
 import api from '../api';
 import PremiumSelect from '../components/PremiumSelect';
 import PremiumDatePicker from '../components/PremiumDatePicker';
@@ -286,15 +286,15 @@ const TripsLog = ({ userRole }) => {
                                 <td>
                                     {trip.status === 'Scheduled' && (
                                         <div style={{display:'flex', gap:'5px', flexWrap: 'wrap',  maxWidth: '180px'}}>
-                                            <button className="btn btn-primary" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Ongoing')}>{t('TripsLog.Start')}</button>
-                                            <button className="btn" style={{padding: '5px 8px', fontSize: '0.688rem', backgroundColor: '#f3f4f6', color: '#374151'}} onClick={() => updateTripStatus(trip, 'Edit')}>{t('Common.Edit')}</button>
-                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
+                                            {hasPermission('trips-start') && <button className="btn btn-primary" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Ongoing')}>{t('TripsLog.Start')}</button>}
+                                            {hasPermission('trips-edit') && <button className="btn" style={{padding: '5px 8px', fontSize: '0.688rem', backgroundColor: '#f3f4f6', color: '#374151'}} onClick={() => updateTripStatus(trip, 'Edit')}>{t('Common.Edit')}</button>}
+                                            {hasPermission('trips-cancel') && <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>}
                                         </div>
                                     )}
                                     {trip.status === 'Ongoing' && (
                                         <div style={{display:'flex', gap:'5px'}}>
-                                            <button className="btn btn-success" style={{padding: '5px 10px', fontSize: '0.75rem'}} onClick={() => updateTripStatus(trip, 'Completed')}>{t('TripsLog.Finish')}</button>
-                                            <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>
+                                            {hasPermission('trips-close') && <button className="btn btn-success" style={{padding: '5px 10px', fontSize: '0.75rem'}} onClick={() => updateTripStatus(trip, 'Completed')}>{t('TripsLog.Finish')}</button>}
+                                            {hasPermission('trips-cancel') && <button className="btn btn-danger" style={{padding: '5px 8px', fontSize: '0.688rem'}} onClick={() => updateTripStatus(trip, 'Cancelled')}>{t('Common.Cancel')}</button>}
                                         </div>
                                     )}
                                     {trip.status === 'Completed' && (

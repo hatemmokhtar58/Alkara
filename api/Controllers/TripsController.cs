@@ -119,6 +119,7 @@ namespace api.Controllers
         }
 
         // POST: api/Trips - a new trip is always scheduled; it moves on through start/complete/cancel
+        [RequirePermission(Permissions.TripsCreate)]
         [HttpPost]
         public async Task<ActionResult> PostTrip(CreateTripRequest request, [FromQuery] bool skipSms = false)
         {
@@ -154,6 +155,7 @@ namespace api.Controllers
         }
 
         // PUT: api/Trips/5 - change schedule, driver, car, places or planned price before the trip ends
+        [RequirePermission(Permissions.TripsEdit)]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTrip(int id, UpdateTripRequest request, [FromQuery] bool skipSms = false)
         {
@@ -236,6 +238,7 @@ namespace api.Controllers
         }
 
         // POST: api/Trips/5/start
+        [RequirePermission(Permissions.TripsStart)]
         [HttpPost("{id}/start")]
         public async Task<IActionResult> StartTrip(int id, [FromQuery] bool skipSms = false)
         {
@@ -264,6 +267,7 @@ namespace api.Controllers
         }
 
         // POST: api/Trips/5/complete - the server prices the trip and records the money
+        [RequirePermission(Permissions.TripsClose)]
         [HttpPost("{id}/complete")]
         public async Task<IActionResult> CompleteTrip(int id, CompleteTripRequest request, [FromQuery] bool skipSms = false)
         {
@@ -352,6 +356,7 @@ namespace api.Controllers
         }
 
         // POST: api/Trips/5/cancel - a finished trip can only be cancelled by an admin, which reverses its money
+        [RequirePermission(Permissions.TripsCancel)]
         [HttpPost("{id}/cancel")]
         public async Task<IActionResult> CancelTrip(int id, [FromQuery] bool skipSms = false)
         {
@@ -396,6 +401,7 @@ namespace api.Controllers
         }
 
         // POST: api/Trips/5/depart - إرسال إشعار خروج السائق من المكتب
+        [RequirePermission(Permissions.TripsDepart)]
         [HttpPost("{id}/depart")]
         public async Task<IActionResult> DepartTrip(int id, [FromQuery] bool skipSms = false)
         {

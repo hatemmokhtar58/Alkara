@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../context/ToastContext';
 import Sar from '../components/Sar';
-import { canCorrect } from '../utils/permissions';
+import { canCorrect, hasPermission } from '../utils/permissions';
 
 const DEPOSIT_TYPES = ['CashDeposit', 'TransferDeposit'];
 
@@ -103,7 +103,7 @@ const Wallet = () => {
                 const money = (v) => <Sar value={Math.abs(v)} />;
                 return (
                     <div className="card">
-                        <h3 className="card-title">العملاء الذين لديهم مديونية أو رصيد</h3>
+                        <h3 className="card-title">أرصدة العملاء</h3>
                         <table className="data-table">
                             <thead>
                                 <tr>
@@ -119,12 +119,12 @@ const Wallet = () => {
                                         <td style={{ fontWeight: 700 }}>{c.name}</td>
                                         <td dir="ltr" style={{ textAlign: 'right' }}>{c.phone}</td>
                                         <td style={{ fontWeight: 700, color: c.walletBalance > 0 ? 'var(--danger-color)' : 'var(--success-color)' }}>
-                                            {money(c.walletBalance)} {c.walletBalance > 0 ? 'مستحق عليه' : 'رصيد له'}
+                                            {money(c.walletBalance)} {c.walletBalance > 0 ? 'مديونية عليه' : 'رصيد له'}
                                         </td>
                                         <td><button type="button" className="btn btn-primary" style={{ padding: '3px 12px', fontSize: '0.75rem' }}>فتح المحفظة</button></td>
                                     </tr>
                                 ))}
-                                {open.length === 0 && <tr><td colSpan="4" style={{ textAlign: 'center', color: 'var(--gray-400)' }}>لا توجد مديونيات أو أرصدة مفتوحة لأي عميل</td></tr>}
+                                {open.length === 0 && <tr><td colSpan="4" style={{ textAlign: 'center', color: 'var(--gray-400)' }}>لا يوجد عميل عليه مبلغ أو له رصيد</td></tr>}
                             </tbody>
                         </table>
                     </div>
@@ -144,6 +144,7 @@ const Wallet = () => {
                                 {walletData.balance > 0 ? t('Statements.Customer.Owes') : walletData.balance < 0 ? t('Statements.Customer.Owed') : t('Statements.Customer.Settled')}
                             </div>
                         </div>
+                        {hasPermission('wallet-deposit') && (
                         <div style={{ background: 'white', padding: '1.5rem', borderRadius: 'var(--radius-md)', color: 'black', width: '350px' }}>
                             <h4 style={{ marginBottom: '1rem', color: 'var(--text-main)' }}>{t('Wallet.DepositTitle')}</h4>
                             <form onSubmit={handleDeposit}>
@@ -178,6 +179,7 @@ const Wallet = () => {
                                 <button type="submit" className="btn btn-primary" style={{width: '100%', padding: '0.8rem'}}>{t('Wallet.DepositBtn')}</button>
                             </form>
                         </div>
+                        )}
                     </div>
 
                     <h3 className="page-title" style={{fontSize: '1.3rem'}}>{t('Wallet.LogTitle')}</h3>

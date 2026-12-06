@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { canDelete, canSeeMoney } from '../utils/permissions';
+import { canDelete, canSeeMoney, hasPermission } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
@@ -103,6 +103,7 @@ const Customers = () => {
         <div>
             <h1 className="page-title">{t('Customers.Title')}</h1>
             
+            {hasPermission('customers-add') && (
             <div className="card" style={{ marginBottom: '2rem' }}>
                 <h3 className="card-title">{t('Customers.AddTitle')}</h3>
                 <form onSubmit={handleAdd} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
@@ -117,6 +118,7 @@ const Customers = () => {
                     <button type="submit" className="btn btn-secondary">{t('Customers.AddBtn')}</button>
                 </form>
             </div>
+            )}
 
             <div style={{
                 position: 'relative', 
@@ -202,6 +204,7 @@ const Customers = () => {
                                 </td>
                                 <td>
                                     <div style={{display: 'flex', gap: '5px'}}>
+                                        {hasPermission('customers-edit') && (
                                         <button 
                                             className="btn btn-secondary" 
                                             style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
@@ -209,6 +212,7 @@ const Customers = () => {
                                         >
                                             {t('Common.Edit')}
                                         </button>
+                                        )}
                                         {canDelete() && (
                                             <button 
                                                 className="btn btn-danger" 

@@ -97,6 +97,7 @@ namespace api.Controllers
 
         // PUT: api/Salaries/7?month=5&year=2026 - base salary and commission (from this month on, see SalaryRates),
         // allowances, deductions and days (this month)
+        [RequirePermission(Permissions.SalariesEdit)]
         [HttpPut("{driverId:int}")]
         public async Task<IActionResult> UpdateDriverSalary(int driverId, [FromQuery] int month, [FromQuery] int year, SalaryUpdateRequest request)
         {
@@ -133,6 +134,7 @@ namespace api.Controllers
         }
 
         // PUT: api/Salaries/settings
+        [RequirePermission(Permissions.SalariesEdit)]
         [HttpPut("settings")]
         public async Task<IActionResult> UpdateSettings(SettingsRequest request)
         {
@@ -151,6 +153,7 @@ namespace api.Controllers
         }
 
         // POST: api/Salaries/pay - freezes the month's figures for the chosen drivers
+        [RequirePermission(Permissions.SalariesPay)]
         [HttpPost("pay")]
         public async Task<IActionResult> Pay(PayRequest request)
         {

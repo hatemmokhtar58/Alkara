@@ -19,14 +19,23 @@ const Users = () => {
     const [role, setRole] = useState('Employee');
     const [userPerms, setUserPerms] = useState([]);
 
-    // One permission per page (the keys the API checks), grouped the way the menu is
+    // One permission per page and per button on it (the keys the API checks).
+    // Deleting a driver, a customer or a car is for admins only, so it is not listed.
     const permissionGroups = [
-        { title: 'التشغيل', keys: ['trips'] },
-        { title: 'البيانات', keys: ['drivers', 'customers', 'cars'] },
-        { title: 'المالية', keys: ['expenses', 'wallet', 'account-statement', 'cashbox', 'statement', 'profit'] },
-        { title: 'السائقين', keys: ['earnings', 'salaries'] },
-        { title: 'أخرى', keys: ['corrections', 'delete'] },
+        { title: 'المشاوير', keys: ['trips', 'trips-create', 'trips-depart', 'trips-start', 'trips-close', 'trips-cancel', 'trips-edit'] },
+        { title: 'السائقين', keys: ['drivers', 'drivers-add', 'drivers-edit'] },
+        { title: 'العملاء', keys: ['customers', 'customers-add', 'customers-edit'] },
+        { title: 'السيارات', keys: ['cars', 'cars-add', 'cars-edit'] },
+        { title: 'المصروفات', keys: ['expenses', 'expenses-add'] },
+        { title: 'محفظة العملاء', keys: ['wallet', 'wallet-deposit', 'account-statement'] },
+        { title: 'التقارير', keys: ['cashbox', 'statement', 'profit', 'earnings'] },
+        { title: 'الرواتب', keys: ['salaries', 'salaries-edit', 'salaries-pay'] },
+        { title: 'أخرى', keys: ['corrections'] },
     ];
+    const toggleGroup = (keys) => {
+        const allOn = keys.every(k => userPerms.includes(k));
+        setUserPerms(allOn ? userPerms.filter(p => !keys.includes(p)) : [...new Set([...userPerms, ...keys])]);
+    };
     const allPermissions = permissionGroups.flatMap(g => g.keys);
 
     useEffect(() => {
@@ -57,7 +66,7 @@ const Users = () => {
             setUsername('');
             setPassword('');
             setRole('Employee');
-            setUserPerms(['trips']); // Default
+            setUserPerms([]); // nothing until the admin ticks it
         }
         setModalOpen(true);
     };
@@ -198,7 +207,14 @@ const Users = () => {
                                 </div>
                                 {permissionGroups.map(group => (
                                     <div key={group.title} className="perm-group">
-                                        <div className="perm-group-title">{group.title}</div>
+                                        <div className="perm-group-title">
+                                            <span>{group.title}</span>
+                                            {group.keys.length > 1 && (
+                                                <button type="button" className="perm-group-all" onClick={() => toggleGroup(group.keys)}>
+                                                    {group.keys.every(k => userPerms.includes(k)) ? 'إلغاء الكل' : 'تحديد الكل'}
+                                                </button>
+                                            )}
+                                        </div>
                                         <div className="perm-grid">
                                             {group.keys.map(key => (
                                                 <label key={key} className={`perm-option ${userPerms.includes(key) ? 'checked' : ''}`}>

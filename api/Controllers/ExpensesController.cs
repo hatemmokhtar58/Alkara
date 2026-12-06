@@ -48,6 +48,7 @@ namespace api.Controllers
         }
 
         // POST: api/Expenses
+        [RequirePermission(Permissions.ExpensesAdd)]
         [HttpPost]
         public async Task<ActionResult> PostExpense(ExpenseRequest request)
         {

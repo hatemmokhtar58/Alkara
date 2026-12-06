@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { canDelete, canSeeMoney } from '../utils/permissions';
+import { canDelete, canSeeMoney, hasPermission } from '../utils/permissions';
 import api from '../api';
 import { useTranslation } from 'react-i18next';
 
@@ -126,6 +126,7 @@ const Drivers = () => {
         <div>
             <h1 className="page-title">{t('Drivers.Title')}</h1>
             
+            {hasPermission('drivers-add') && (
             <div className="card" style={{ marginBottom: '2rem' }}>
                 <h3 className="card-title">{t('Drivers.AddTitle')}</h3>
                 <form onSubmit={handleAdd} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
@@ -144,6 +145,7 @@ const Drivers = () => {
                     <button type="submit" className="btn btn-primary">{t('Drivers.AddBtn')}</button>
                 </form>
             </div>
+            )}
 
             <div style={{
                 position: 'relative', 
@@ -229,6 +231,7 @@ const Drivers = () => {
                                         className={`badge ${d.status === 'Available' ? 'badge-success' : 'badge-danger'}`}
                                         style={{ border: 'none', cursor: driverHasActiveTrip(d.id) ? 'not-allowed' : 'pointer', padding: '5px 10px', opacity: driverHasActiveTrip(d.id) ? 0.6 : 1 }}
                                         onClick={() => handleToggleStatus(d)}
+                                        disabled={!hasPermission('drivers-edit')}
                                         title={driverHasActiveTrip(d.id) ? t('Drivers.CannotChangeStatus') : ''}
                                     >
                                         {d.status === 'Available' ? t('Drivers.Available') : t('Drivers.Busy')}
@@ -242,6 +245,7 @@ const Drivers = () => {
 
                                 <td>
                                     <div style={{display: 'flex', gap: '5px'}}>
+                                        {hasPermission('drivers-edit') && (
                                         <button 
                                             className="btn btn-secondary" 
                                             style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
@@ -249,6 +253,7 @@ const Drivers = () => {
                                         >
                                             {t('Common.Edit')}
                                         </button>
+                                        )}
                                         {canDelete() && (
                                             <button 
                                                 className="btn btn-danger" 

@@ -47,8 +47,8 @@ const CreateExpense = () => {
     return (
         <div>
             <PageTabs tabs={[
-                { path: '/expense-create', label: 'إضافة مصروف' },
-                { path: '/expenses-log', label: 'سجل المصروفات' },
+                { path: '/expense-create', label: 'إضافة مصروف', perm: 'expenses-add' },
+                { path: '/expenses-log', label: 'سجل المصروفات', perm: 'expenses' },
             ]} />
             <h1 className="page-title">{t('CreateExpense.Title')}</h1>
             

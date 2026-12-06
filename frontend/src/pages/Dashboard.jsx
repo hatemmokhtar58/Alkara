@@ -5,6 +5,8 @@ import { normalizeSaudiMobile } from '../utils/phone';
 import { useToast } from '../context/ToastContext';
 import PremiumSelect from '../components/PremiumSelect';
 import { Link } from 'react-router-dom';
+import BalanceText from '../components/BalanceText';
+import { hasPermission } from '../utils/permissions';
 
 // The summary cards on the dashboard are for admins only.
 const isAdmin = () => {
@@ -471,28 +473,39 @@ const Dashboard = () => {
             {/* Action Buttons - Fixed at bottom */}
             <div className="dashboard-actions">
                 {!selectedDriverId && <div className="dashboard-actions-hint">اختر سائقاً من الجدول لتفعيل الأزرار</div>}
+                {/* Each button shows only to users allowed to use it */}
+                {hasPermission('trips-create') && (
                 <button className="action-btn action-new" onClick={() => {
                     if (selectedDriverId) handleOpenCreateModal(selectedDriverId);
                     else showToast(t('Dashboard.Msg.SelectDriver'), 'error');
                 }} disabled={actionLoading}>
                     {t('Dashboard.Btn.NewTrip')}
                 </button>
+                )}
+                {hasPermission('trips-start') && (
                 <button className="action-btn action-start" onClick={handleStartTrip}
                     disabled={actionLoading || !selectedRow?.trip || selectedRow?.trip?.status !== 'Scheduled' || !selectedRow?.trip?.departedAt}>
                     {t('Dashboard.Btn.Start')}
                 </button>
+                )}
+                {hasPermission('trips-depart') && (
                 <button className="action-btn action-depart" onClick={handleDepart}
                     disabled={actionLoading || !selectedRow?.trip || selectedRow?.trip?.status !== 'Scheduled' || !!selectedRow?.trip?.departedAt}>
                     {t('Dashboard.Btn.Depart')}
                 </button>
+                )}
+                {hasPermission('trips-close') && (
                 <button className="action-btn action-close" onClick={handleOpenCloseModal}
                     disabled={actionLoading || !selectedRow?.trip || selectedRow?.trip?.status !== 'Ongoing'}>
                     {t('Dashboard.Btn.CloseTrip')}
                 </button>
+                )}
+                {hasPermission('trips-cancel') && (
                 <button className="action-btn action-cancel" onClick={handleCancelTrip}
                     disabled={actionLoading || !selectedRow?.trip}>
                     {t('Dashboard.Btn.CancelTrip')}
                 </button>
+                )}
             </div>
             </>}
 
@@ -518,7 +531,7 @@ const Dashboard = () => {
                                 <div><strong>{t('Dashboard.Col.Driver')}:</strong> {drv?.name}</div>
                                 <div><strong>{t('CreateTrip.Customer')}:</strong> {cust?.name}</div>
                                 <div><strong>{t('Dashboard.Col.Phone')}:</strong> <span dir="ltr">{cust?.phone || '--'}</span></div>
-                                <div><strong>{t('Dashboard.Modal.WalletBalance')}:</strong> <span style={{ color: (cust?.walletBalance || 0) > 0 ? 'var(--danger-darker)' : 'var(--success-darker)', fontWeight: '700' }}>{(cust?.walletBalance || 0).toLocaleString('en-US')} {t('Dashboard.Currency')}</span></div>
+                                <div><strong>{t('Dashboard.Modal.WalletBalance')}:</strong> <BalanceText value={cust?.walletBalance} /></div>
                                 <div><strong>{t('CreateTrip.Car')}:</strong> {car ? `${car.make} ${car.model}` : '--'}</div>
                                 <div><strong>{t('Dashboard.Col.Location')}:</strong> {closingTrip.pickupLocation || '--'}</div>
                             </div>
@@ -707,15 +720,14 @@ const Dashboard = () => {
                                 placeholder={t('Dashboard.Modal.NotesPlaceholder')} />
                         </div>
 
-                        {/* Collection - تحصيل مديونية */}
+                        {/* Collecting an old debt: only for a customer who has one */}
+                        {(cust?.walletBalance || 0) > 0 && (
                         <div style={{ marginTop: '0.8rem', padding: '0.7rem', borderRadius: '10px', background: 'linear-gradient(135deg, rgba(239,68,68,0.05), rgba(239,68,68,0.02))', border: '1px solid var(--danger-lighter)' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                                 <span style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--danger-darker)' }}>💰 تحصيل مديونية</span>
-                                {(cust?.walletBalance || 0) > 0 && (
-                                    <span style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--danger-light)', background: 'var(--danger-bg)', padding: '2px 8px', borderRadius: '6px' }}>
-                                        المديونية: {(cust?.walletBalance || 0).toLocaleString('en-US')} {t('Dashboard.Currency')}
-                                    </span>
-                                )}
+                                <span style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--danger-light)', background: 'var(--danger-bg)', padding: '2px 8px', borderRadius: '6px' }}>
+                                    المديونية: {(cust?.walletBalance || 0).toLocaleString('en-US')} {t('Dashboard.Currency')}
+                                </span>
                             </div>
                             <input type="number" step="0.01" className="form-control"
                                 value={closeCollectionAmount}
@@ -724,6 +736,7 @@ const Dashboard = () => {
                                 style={{ textAlign: 'center', fontWeight: '700', fontSize: '1.1rem' }}
                             />
                         </div>
+                        )}
 
                         {/* SMS Toggle */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0.8rem 0 0', padding: '0.6rem 0.8rem', background: smsEnabled ? 'var(--primary-shadow)' : 'var(--gray-50)', borderRadius: '8px', border: `1px solid ${smsEnabled ? 'var(--primary-color)' : 'var(--gray-200)'}`, cursor: 'pointer', userSelect: 'none' }} onClick={toggleSms}>
@@ -826,10 +839,9 @@ const Dashboard = () => {
                                     <div style={{
                                         padding: '8px', borderRadius: '8px', fontWeight: '700', textAlign: 'center',
                                         background: (foundCustomer.walletBalance || 0) > 0 ? 'var(--danger-bg)' : 'var(--gray-100)',
-                                        color: (foundCustomer.walletBalance || 0) > 0 ? 'var(--danger-darker)' : 'var(--gray-500)',
                                         border: `1px solid ${(foundCustomer.walletBalance || 0) > 0 ? 'var(--danger-border)' : 'var(--gray-200)'}`
                                     }}>
-                                        {(foundCustomer.walletBalance || 0).toLocaleString('en-US')} {t('Dashboard.Currency')}
+                                        <BalanceText value={foundCustomer.walletBalance} />
                                     </div>
                                 </div>
                             )}

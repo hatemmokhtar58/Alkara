@@ -69,6 +69,7 @@ namespace api.Controllers
             });
         }
 
+        [RequirePermission(Permissions.CarsAdd)]
         [HttpPost]
         public async Task<ActionResult<Car>> PostCar(CarRequest request)
         {
@@ -85,6 +86,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetCars), new { id = car.Id }, car);
         }
 
+        [RequirePermission(Permissions.CarsEdit)]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutCar(int id, CarRequest request)
         {
@@ -109,6 +111,7 @@ namespace api.Controllers
         }
 
         // PUT: api/Cars/5/status - manual availability; a car on an ongoing trip stays busy
+        [RequirePermission(Permissions.CarsEdit)]
         [HttpPut("{id}/status")]
         public async Task<IActionResult> PutCarStatus(int id, StatusRequest request)
         {
@@ -125,7 +128,7 @@ namespace api.Controllers
         }
 
         // DELETE: api/Cars/5
-        [RequirePermission(Permissions.Delete)]
+        [RequireAdmin]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCar(int id)
         {

@@ -140,6 +140,7 @@ const Cars = () => {
         <div>
             <h1 className="page-title">{t('Cars.Title')}</h1>
             
+            {hasPermission('cars-add') && (
             <div className="card" style={{ marginBottom: '2rem' }}>
                 <h3 className="card-title">{t('Cars.AddTitle')}</h3>
                 <form onSubmit={handleAdd} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
@@ -166,6 +167,7 @@ const Cars = () => {
                     <button type="submit" className="btn btn-primary">{t('Cars.AddBtn')}</button>
                 </form>
             </div>
+            )}
 
             <div style={{
                 position: 'relative', 
@@ -254,6 +256,7 @@ const Cars = () => {
                                         className={`badge ${c.status === 'Available' ? 'badge-success' : 'badge-danger'}`}
                                         style={{ border: 'none', cursor: 'pointer', padding: '5px 10px' }}
                                         onClick={() => handleToggleStatus(c)}
+                                        disabled={!hasPermission('cars-edit')}
                                     >
                                         {c.status === 'Available' ? t('Cars.Available') : t('Cars.Busy')}
                                     </button>
@@ -265,6 +268,7 @@ const Cars = () => {
                                 </td>
                                 <td>
                                     <div style={{display: 'flex', gap: '5px'}}>
+                                        {hasPermission('cars-edit') && (
                                         <button 
                                             className="btn btn-secondary" 
                                             style={{padding: '5px 8px', fontSize: '0.688rem', background: 'var(--gray-200)', color: 'var(--gray-600)'}}
@@ -272,6 +276,7 @@ const Cars = () => {
                                         >
                                             {t('Common.Edit')}
                                         </button>
+                                        )}
                                         {canDelete() && (
                                             <button 
                                                 className="btn btn-danger" 

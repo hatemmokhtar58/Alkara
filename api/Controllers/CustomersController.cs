@@ -63,7 +63,7 @@ namespace api.Controllers
             });
         }
 
-        [RequirePermission(Permissions.Customers, Permissions.Trips)]
+        [RequirePermission(Permissions.CustomersAdd, Permissions.TripsCreate)] // booking a trip adds its new customer
         [HttpPost]
         public async Task<ActionResult> PostCustomer(CustomerRequest request)
         {
@@ -81,6 +81,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetCustomers), new { id = customer.Id }, new { customer.Id, customer.Name, customer.Phone, customer.CreatedAt, WalletBalance = 0m });
         }
 
+        [RequirePermission(Permissions.CustomersEdit)]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutCustomer(int id, CustomerRequest request)
         {
@@ -103,7 +104,7 @@ namespace api.Controllers
             return NoContent();
         }
 
-        [RequirePermission(Permissions.Delete)]
+        [RequireAdmin]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCustomer(int id)
         {

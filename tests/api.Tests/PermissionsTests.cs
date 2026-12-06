@@ -31,6 +31,7 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
         Assert.Equal(HttpStatusCode.Forbidden, (await cashier.PostAsJsonAsync("/api/Drivers", new { name = "سائق", phone = "0500000009" })).StatusCode);
 
         // Cars without drivers or customers
+        Assert.Equal(HttpStatusCode.Forbidden, (await cashier.PostAsJsonAsync("/api/Cars", new { })).StatusCode);
         var garage = await _factory.CreateEmployeeClientAsync(Unique("cars"), "cars");
         Assert.NotEqual(HttpStatusCode.Forbidden, (await garage.PostAsJsonAsync("/api/Cars", new { })).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await garage.PostAsJsonAsync("/api/Drivers", new { name = "سائق", phone = "0500000008" })).StatusCode);
@@ -43,20 +44,61 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
     }
 
     [Fact]
-    public async Task Deleting_NeedsItsOwnPermission()
+    public async Task OnlyAnAdmin_Deletes()
     {
         var admin = await _factory.CreateAdminClientAsync();
-        var first = await admin.CreateDriverAsync();
-        var second = await admin.CreateDriverAsync();
+        var driver = await admin.CreateDriverAsync();
 
-        var editor = await _factory.CreateEmployeeClientAsync(Unique("edit"), "drivers", "customers", "cars");
-        Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync($"/api/Drivers/{first}")).StatusCode);
+        // Every key there is, the old "delete" one included
+        var editor = await _factory.CreateLimitedEmployeeClientAsync(Unique("edit"), api.Auth.Permissions.All.Append("delete").ToArray());
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync($"/api/Drivers/{driver}")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync("/api/Customers/1")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await editor.DeleteAsync("/api/Cars/1")).StatusCode);
 
-        var trusted = await _factory.CreateEmployeeClientAsync(Unique("del"), "drivers", "delete");
-        Assert.NotEqual(HttpStatusCode.Forbidden, (await trusted.DeleteAsync($"/api/Drivers/{first}")).StatusCode);
-        Assert.NotEqual(HttpStatusCode.Forbidden, (await admin.DeleteAsync($"/api/Drivers/{second}")).StatusCode);
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await admin.DeleteAsync($"/api/Drivers/{driver}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task EachButton_HasItsOwnPermission()
+    {
+        var admin = await _factory.CreateAdminClientAsync();
+        var customer = await admin.CreateCustomerAsync();
+        var driver = await admin.CreateDriverAsync();
+        var car = await admin.CreateCarAsync();
+        var trip = await admin.CreateTripAsync(customer, driver, car, "Hourly", 100);
+
+        // Opening a page shows it and nothing more
+        var viewer = await _factory.CreateLimitedEmployeeClientAsync(Unique("view"), "trips", "drivers", "customers", "cars", "expenses", "wallet", "salaries");
+        Assert.Equal(HttpStatusCode.OK, (await viewer.GetAsync("/api/Trips")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await viewer.GetAsync("/api/Expenses")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await viewer.GetAsync("/api/Salaries?month=1&year=2026")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Trips", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsync($"/api/Trips/{trip}/depart?skipSms=true", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsync($"/api/Trips/{trip}/start?skipSms=true", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync($"/api/Trips/{trip}/complete?skipSms=true", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsync($"/api/Trips/{trip}/cancel?skipSms=true", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync($"/api/Trips/{trip}?skipSms=true", new { notes = "ملاحظة" })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Drivers", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync($"/api/Drivers/{driver}", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Customers", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync($"/api/Customers/{customer}", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Cars", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync($"/api/Cars/{car}", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Expenses", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Wallet/Deposit", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PostAsJsonAsync("/api/Salaries/pay", new { })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync("/api/Salaries/settings", new { })).StatusCode);
+
+        // One button each
+        var departer = await _factory.CreateLimitedEmployeeClientAsync(Unique("dep"), "trips", "trips-depart");
+        Assert.Equal(HttpStatusCode.Forbidden, (await departer.PostAsync($"/api/Trips/{trip}/cancel?skipSms=true", null)).StatusCode);
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await departer.PostAsync($"/api/Trips/{trip}/depart?skipSms=true", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await departer.PostAsync($"/api/Trips/{trip}/start?skipSms=true", null)).StatusCode);
+
+        var booker = await _factory.CreateLimitedEmployeeClientAsync(Unique("book"), "trips", "trips-create");
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await booker.PostAsJsonAsync("/api/Trips", new { })).StatusCode);
+        Assert.NotEqual(HttpStatusCode.Forbidden, (await booker.PostAsJsonAsync("/api/Customers", new { })).StatusCode); // a new customer while booking
+        Assert.Equal(HttpStatusCode.Forbidden, (await booker.PutAsJsonAsync($"/api/Customers/{customer}", new { })).StatusCode);
     }
 
     [Fact]
@@ -83,7 +125,7 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
     public async Task OldGroupPermissions_BecomeTheirPages()
     {
         var username = Unique("old");
-        var employee = await _factory.CreateEmployeeClientAsync(username, "fleet", "reports");
+        var employee = await _factory.CreateLimitedEmployeeClientAsync(username, "fleet", "reports");
 
         var me = await employee.GetFromJsonAsync<Me>("/api/Auth/me");
         Assert.Equal("drivers,customers,cars,cashbox,statement,profit,earnings,salaries", me!.Permissions);
@@ -131,7 +173,7 @@ public class PermissionsTests : IClassFixture<AlkaraApiFactory>
     public async Task Employee_CannotCreateOrPromoteUsers()
     {
         var username = Unique("esc");
-        var employee = await _factory.CreateEmployeeClientAsync(username, "trips");
+        var employee = await _factory.CreateLimitedEmployeeClientAsync(username, "trips");
         var me = await employee.GetFromJsonAsync<Me>("/api/Auth/me");
 
         var create = await employee.PostAsJsonAsync("/api/Users", new { username = Unique("evil"), password = "Evil-Pass-1", role = "Admin", permissions = "" });

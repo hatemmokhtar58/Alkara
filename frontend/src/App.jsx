@@ -37,12 +37,12 @@ const ADMIN = 'admin';
 const PAGES = [
   { path: '/', perm: 'trips', label: 'Sidebar.Dashboard', menu: 'main', element: () => <Dashboard /> },
   { path: '/trips-log', perm: 'trips', label: 'Sidebar.TripsLog', menu: 'main', element: () => <TripsLog /> },
-  { path: '/trip-create', perm: 'trips', element: () => <CreateTrip /> },
+  { path: '/trip-create', perm: 'trips-create', element: () => <CreateTrip /> },
   { path: '/drivers', perm: 'drivers', label: 'Sidebar.Drivers', menu: 'main', element: () => <Drivers /> },
   { path: '/customers', perm: 'customers', label: 'Sidebar.Customers', menu: 'main', element: () => <Customers /> },
   { path: '/cars', perm: 'cars', label: 'Sidebar.Cars', menu: 'main', element: () => <Cars /> },
   { path: '/expenses-log', perm: 'expenses', label: 'Sidebar.Expenses', menu: 'main', also: ['/expense-create'], element: () => <ExpensesLog /> },
-  { path: '/expense-create', perm: 'expenses', element: () => <CreateExpense /> },
+  { path: '/expense-create', perm: 'expenses-add', element: () => <CreateExpense /> },
   { path: '/wallet', perm: 'wallet', label: 'Sidebar.Wallet', menu: 'main', element: () => <Wallet /> },
   { path: '/users', perm: ADMIN, label: 'Sidebar.Users', menu: 'main', element: () => <Users /> },
 

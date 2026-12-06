@@ -19,6 +19,28 @@ namespace api.Data
             await SeedInitialAdminAsync(context, configuration, logger);
             await FlagDefaultPasswordsAsync(context, logger);
             await SplitGroupPermissionsAsync(context, logger);
+            await SplitPageActionsAsync(context, logger);
+        }
+
+        private const string ActionPermissionsKey = "ActionPermissions";
+
+        // A page permission used to allow everything done on that page. Once, give every user the action keys
+        // of the pages they have, so nobody loses a button they could use before. Deleting a driver, a customer
+        // or a car became admin only, so its old key is dropped here.
+        private static async Task SplitPageActionsAsync(AppDbContext context, ILogger logger)
+        {
+            if (await context.AppSettings.AnyAsync(s => s.Key == ActionPermissionsKey)) return;
+
+            var users = await context.Users.ToListAsync();
+            foreach (var user in users)
+            {
+                var keys = api.Auth.Permissions.Parse(user.Permissions);
+                user.Permissions = api.Auth.Permissions.Normalize(api.Auth.Permissions.WithActions(keys));
+            }
+
+            context.AppSettings.Add(new AppSetting { Key = ActionPermissionsKey, Value = "done" });
+            await context.SaveChangesAsync();
+            logger.LogInformation("Permissions of {Count} user(s) now list one key per action.", users.Count);
         }
 
         private const string PagePermissionsKey = "PagePermissions";

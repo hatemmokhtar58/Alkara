@@ -1910,7 +1910,8 @@ a.summary-card:hover { border-color: var(--primary-border); background: var(--pr
 
 /* Users: one checkbox per page, grouped like the menu */
 .perm-group { margin-bottom: 0.9rem; }
-.perm-group-title { font-weight: 800; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
+.perm-group-title { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; color: var(--text-main); font-size: 1rem; margin-bottom: 0.4rem; }
+.perm-group-all { border: 1px solid var(--btn-border); background: var(--btn-face); border-radius: var(--border-radius-sm); padding: 0.15rem 0.6rem; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text-body); }
 .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; }
 .perm-option { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--border-radius-sm); cursor: pointer; font-size: 1rem; }
 .perm-option.checked { background: var(--primary-bg); border-color: var(--primary-border); }
